@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import SplitSection from '../components/SplitSection.astro';
+import ReferenceStrip from '../components/ReferenceStrip.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Endüstriyel Yüzey İşlem ve Otomasyon Tesisleri"
+  locale="tr"
+  currentPath={withBase('/')}
+  preloadHeroImage="/images/hero-plant-1.jpg"
+>
+  <!-- Section 1: Full-Bleed Facility Hero Slider (Plaspas Section 1) -->
+  <HeroSlider locale="tr" />
+
+  <!-- Section 2: "Tasarım" — 50/50 Split on Cool Industrial Stone (Plaspas Section 2) -->
+  <SplitSection
+    id="tasarim"
+    index="01"
+    eyebrow="MÜHENDİSLİK & PROJELENDİRME"
+    heading="Tasarım"
+    headingLevel="h1"
+    theme="stone"
+    imagePosition="right"
+    image="/images/section-design.jpg"
+    imageAlt="Ruf Endüstriyel Sistemler 3D CAD mühendislik ve proses simülasyon istasyonu"
+    paragraphs={[
+      'Ruf Endüstriyel Sistemler, her yüzey işlem ve metal kaplama tesisini müşterisinin parça geometrisine, saatlik üretim hedefine ve yerleşim planına özel olarak sıfırdan projelendirir. Üç boyutlu CAD modelleme ve sonlu elemanlar (FEM) analizleri sayesinde tank statiği, havalandırma debileri ve taşıyıcı portal yörüngeleri imalat öncesinde dijital ortamda doğrulanır.',
+      'Dinamik zaman-yol (Timeway) simülasyonlarımız ile banyo bekleme süreleri, damlama aralıkları ve enerji tüketimi optimize edilerek yüksek tekrarlanabilirlik sağlayan, uluslararası EN ve DVS 2205 normlarına tam uyumlu mühendislik çözümleri üretilir.',
+    ]}
+    specs={[
+      { label: 'Modelleme', value: '3D CAD & Dijital İkiz' },
+      { label: 'Tank Statiği', value: 'DVS 2205 / FEM Analizi' },
+      { label: 'Kapasite Analizi', value: 'Dinamik Timeway Simülasyonu' },
+    ]}
+    ctaLabel="Mühendislik Yaklaşımımız"
+    ctaHref="/hakkimizda/"
+  />
+
+  <!-- Section 3: "Üretim" — Full-Bleed Anodic Steel Cobalt 50/50 Split (Plaspas Section 3) -->
+  <SplitSection
+    id="uretim"
+    index="02"
+    eyebrow="İMALAT & KALİTE KONTROL"
+    heading="Üretim"
+    headingLevel="h2"
+    theme="anodic"
+    imagePosition="left"
+    image="/images/section-production.jpg"
+    imageAlt="Ruf Endüstriyel Sistemler üretim holünde polipropilen ve paslanmaz kaplama tamburu montajı"
+    paragraphs={[
+      'Tuzla Organize Sanayi Bölgesi’ndeki 8.500 m² kapalı üretim tesisimizde; PP-H, PE, PVC, PVDF termoplastik proses tankları, AISI 316L paslanmaz şasiler, kaplama tamburları ve yüksek verimli gaz yıkama (scrubber) üniteleri CNC işleme ve sertifikalı alın/ekstrüzyon kaynak teknolojileriyle üretilmektedir.',
+      'Tesiste kullanılan IGBT redresörler, kimyasal filtrasyon grupları, ısı eşanjörleri ve PLC kontrol donanımları alanında lider küresel bileşenlerle entegre edilir; her ünite sevkiyat öncesinde %100 sızdırmazlık, kıvılcım ve elektriksel yük testlerinden geçirilir.',
+    ]}
+    specs={[
+      { label: 'Üretim Alanı', value: '8.500 m² Tuzla OSB' },
+      { label: 'Kaynak Sertifikası', value: 'DVS 2207 & EN ISO 3834' },
+      { label: 'Kontrol Donanımı', value: 'Siemens S7-1500 / SCADA' },
+    ]}
+    ctaLabel="13 Ürün & Sistem Grubu"
+    ctaHref="/urunler/"
+  />
+
+  <!-- Section 4: "Teslimat" — 50/50 Split on Cool Industrial Stone (Plaspas Section 4) -->
+  <SplitSection
+    id="teslimat"
+    index="03"
+    eyebrow="KURULUM, DEVREYE ALMA & GARANTİ"
+    heading="Teslimat"
+    headingLevel="h3"
+    theme="stone"
+    imagePosition="right"
+    image="/images/section-delivery.jpg"
+    imageAlt="Anahtar teslim yüzey kaplama tesisi saha montajı ve PLC devreye alma süreci"
+    paragraphs={[
+      'Ruf Endüstriyel Sistemler, imalatı tamamlanan kaplama ve arıtma tesislerinin saha mekanik montajını, borulama bağlantıları ve otomasyon devreye alma çalışmalarını kendi uzman saha mühendisleriyle anahtar teslim olarak gerçekleştirir.',
+      'Tesisin kurulum takvimi, fabrika altyapısına ve hedef devreye alma tarihine göre iş paketi bazında planlanır; üretim kesintisini en aza indirecek modüler saha kurulum yöntemleri uygulanır.',
+      'Soğuk ve sıcak devreye alma aşamalarında tüm sensörler, dozaj pompaları, güvenlik kilitlemeleri ve SCADA reçete senaryoları gerçek yük altında doğrulanır; operatör ve bakım ekiplerine kapsamlı uygulamalı eğitim verilir.',
+      'Teslim edilen tüm tesislerimiz iki yıl tam mekanik ve yazılım garantisi altındadır. Garanti süresi ve sonrasında 7/24 uzaktan PLC erişimi ve kritik yedek parça stoğumuzla kesintisiz üretim güvencesi sağlıyoruz.',
+    ]}
+    specs={[
+      { label: 'Garanti Süresi', value: '2 Yıl Tam Sistem Garantisi' },
+      { label: 'Teknik Destek', value: '24 Saat Uzaktan / Saha Servis' },
+      { label: 'İhracat Ağı', value: '18 Ülkede Aktif Kurulum' },
+    ]}
+    ctaLabel="Proje & Teklif İletişimi"
+    ctaHref="/iletisim/"
+  />
+
+  <!-- Section 5: Horizontal Reference Partner Strip (Plaspas Section 5) -->
+  <ReferenceStrip locale="tr" />
+</BaseLayout>

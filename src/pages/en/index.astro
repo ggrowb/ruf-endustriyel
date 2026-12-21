@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSlider from '../../components/HeroSlider.astro';
+import SplitSection from '../../components/SplitSection.astro';
+import ReferenceStrip from '../../components/ReferenceStrip.astro';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout
+  title="Automated Surface Treatment & Industrial Coating Systems"
+  locale="en"
+  currentPath={withBase('/en/')}
+  preloadHeroImage="/images/hero-plant-1.jpg"
+>
+  <!-- Section 1: Full-Bleed Facility Hero Slider (Plaspas Section 1) -->
+  <HeroSlider locale="en" />
+
+  <!-- Section 2: "Design" — 50/50 Split on Cool Industrial Stone (Plaspas Section 2) -->
+  <SplitSection
+    id="design"
+    index="01"
+    eyebrow="ENGINEERING & PLANT ARCHITECTURE"
+    heading="Design"
+    headingLevel="h1"
+    theme="stone"
+    imagePosition="right"
+    image="/images/section-design.jpg"
+    imageAlt="Ruf Endustriyel Sistemler 3D CAD engineering and process simulation workstation"
+    paragraphs={[
+      'Ruf Endüstriyel Sistemler engineers every automated surface finishing and electroplating facility from the ground up around part geometry, hourly throughput targets, and plant layout constraints. Using 3D CAD assemblies and finite-element (FEM) tank calculations, tank statics, exhaust airflows, and transporter trajectories are digitally verified prior to fabrication.',
+      'Through dynamic Timeway cycle simulations, bath dwell times, drip intervals, and utility consumption are balanced for maximum repeatability and strict adherence to EN ISO 12100 and DVS 2205 engineering standards.',
+    ]}
+    specs={[
+      { label: 'Modeling', value: '3D CAD & Digital Twin' },
+      { label: 'Tank Statics', value: 'DVS 2205 / FEM Verified' },
+      { label: 'Throughput', value: 'Dynamic Timeway Simulation' },
+    ]}
+    ctaLabel="Our Engineering Approach"
+    ctaHref="/en/about/"
+  />
+
+  <!-- Section 3: "Production" — Full-Bleed Anodic Steel Cobalt 50/50 Split (Plaspas Section 3) -->
+  <SplitSection
+    id="production"
+    index="02"
+    eyebrow="FABRICATION & QUALITY ASSURANCE"
+    heading="Production"
+    headingLevel="h2"
+    theme="anodic"
+    imagePosition="left"
+    image="/images/section-production.jpg"
+    imageAlt="Polypropylene and 316L stainless steel rotary barrel assembly at Ruf Endustriyel workshop"
+    paragraphs={[
+      'Inside our 8,500 m² manufacturing facility in Tuzla Industrial Zone (Istanbul), PP-H, PE, PVC, and PVDF thermoplastic process tanks, AISI 316L stainless frames, plating barrels, and high-efficiency wet scrubbers are built using CNC machining and certified butt/extrusion fusion welding.',
+      'IGBT rectifiers, chemical filtration skids, titanium/PTFE heat exchangers, and PLC automation cabinets are integrated with tier-one industrial components—undergoing 100% hydrostatic, spark, and electrical load testing prior to dispatch.',
+    ]}
+    specs={[
+      { label: 'Facility', value: '8,500 m² Tuzla OSB' },
+      { label: 'Welding Cert.', value: 'DVS 2207 & EN ISO 3834' },
+      { label: 'Control Core', value: 'Siemens S7-1500 / SCADA' },
+    ]}
+    ctaLabel="Explore 13 Product Groups"
+    ctaHref="/en/products/"
+  />
+
+  <!-- Section 4: "Delivery" — 50/50 Split on Cool Industrial Stone (Plaspas Section 4) -->
+  <SplitSection
+    id="delivery"
+    index="03"
+    eyebrow="INSTALLATION, COMMISSIONING & WARRANTY"
+    heading="Delivery"
+    headingLevel="h3"
+    theme="stone"
+    imagePosition="right"
+    image="/images/section-delivery.jpg"
+    imageAlt="Turnkey surface coating plant erection and PLC control cabinet commissioning"
+    paragraphs={[
+      'Ruf Endüstriyel Sistemler executes mechanical erection, chemical piping, and automation commissioning on-site with its own dedicated field engineering teams under single-contract turnkey responsibility.',
+      'Installation schedules are structured around facility readiness and production windows, applying modular pre-assembled skids to minimize plant downtime.',
+      'During cold and hot commissioning, all sensors, dosing pumps, safety interlocks, and SCADA recipe workflows are validated under full operating load, followed by hands-on operator and maintenance training.',
+      'Every commissioned plant carries a comprehensive two-year mechanical and software warranty, backed by 24/7 remote PLC diagnostics and dedicated OEM spare parts inventory.',
+    ]}
+    specs={[
+      { label: 'Warranty', value: '2-Year Full System Coverage' },
+      { label: 'Field SLA', value: '24h Remote / 48h On-Site' },
+      { label: 'Global Reach', value: 'Active Plants in 18 Countries' },
+    ]}
+    ctaLabel="Request Technical Proposal"
+    ctaHref="/en/contact/"
+  />
+
+  <!-- Section 5: Horizontal Reference Partner Strip (Plaspas Section 5) -->
+  <ReferenceStrip locale="en" />
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ReferenceStrip from '../../components/ReferenceStrip.astro';
+import { referencesList } from '../../data/site';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout
+  title="References"
+  locale="en"
+  currentPath={withBase('/en/references/')}
+>
+  <PageHeader
+    code="PORTFOLIO // 18 COUNTRIES"
+    eyebrow="SELECTED INDUSTRIAL INSTALLATIONS"
+    title="References"
+    lead="Turnkey surface finishing, gas scrubbing, and automation lines delivered for automotive, aerospace, defense, and heavy industrial partners."
+    locale="en"
+  />
+
+  <section class="en-refs">
+    <div class="container reveal-block">
+      <div class="en-table-wrap" tabindex="0" role="region" aria-label="Selected reference installations">
+        <table class="en-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Client</th>
+              <th scope="col">System Delivered</th>
+              <th scope="col">Country</th>
+              <th scope="col">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            {referencesList.map((ref) => (
+              <tr>
+                <td class="mono">{ref.monogram}</td>
+                <td class="strong">{ref.name}</td>
+                <td>{ref.systemEn}</td>
+                <td>{ref.countryEn}</td>
+                <td class="mono">{ref.year}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <ReferenceStrip locale="en" />
+</BaseLayout>
+
+<style>
+  .en-refs {
+    padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  }
+  .en-table-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-card);
+    overflow-x: auto;
+  }
+  .en-table {
+    inline-size: 100%;
+    min-inline-size: 36rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .en-table th,
+  .en-table td {
+    text-align: start;
+    padding: 0.95rem 1.15rem;
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+  .en-table th {
+    background: var(--bg-obsidian);
+    color: var(--ink-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-oxide);
+    font-weight: 600;
+  }
+  .strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+</style>

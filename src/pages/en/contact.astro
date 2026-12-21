@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { companyInfo } from '../../data/site';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout
+  title="Contact"
+  locale="en"
+  currentPath={withBase('/en/contact/')}
+>
+  <PageHeader
+    code="CONTACT // TUZLA HQ"
+    eyebrow="HEADQUARTERS & FABRICATION PLANT"
+    title="Contact"
+    lead="Connect directly with our project engineering desk for turnkey plant specifications, capacity retrofits, or OEM spare parts."
+    locale="en"
+  />
+
+  <section class="en-contact">
+    <div class="container en-contact-grid reveal-block">
+      <div class="en-info">
+        <span class="eyebrow">DIRECT DIRECTORY</span>
+        <h2>Tuzla Industrial Zone Plant</h2>
+        <div class="en-cards">
+          <div class="card">
+            <strong>Address</strong>
+            <p>{companyInfo.address}</p>
+            <span class="mono">{companyInfo.coordinates}</span>
+          </div>
+          <div class="card">
+            <strong>Telephone &amp; Fax</strong>
+            <p><a href={companyInfo.phoneHref}>{companyInfo.phoneDisplay}</a></p>
+            <span class="mono">Fax: {companyInfo.faxDisplay}</span>
+          </div>
+          <div class="card">
+            <strong>Email</strong>
+            <p><a href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a></p>
+            <p><a href={`mailto:${companyInfo.salesEmail}`}>{companyInfo.salesEmail}</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="en-form-card">
+        <h2>Request a Technical Proposal</h2>
+        <form class="validated-form" id="en-contact-form">
+          <div class="form-field">
+            <label class="form-label" for="en-c-name">Contact Name *</label>
+            <input
+              class="form-control"
+              type="text"
+              id="en-c-name"
+              name="name"
+              required
+              minlength="3"
+              autocomplete="name"
+              data-error="en-c-name-err"
+            />
+            <div id="en-c-name-err" class="form-error">
+              <span role="img" aria-label="Error">⚠</span>
+              <span>Please enter your full name (at least 3 characters).</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="en-c-email">Business Email *</label>
+            <span id="en-c-email-hint" class="form-hint">Format: name@company.com</span>
+            <input
+              class="form-control"
+              type="email"
+              id="en-c-email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-describedby="en-c-email-hint"
+              data-error="en-c-email-err"
+            />
+            <div id="en-c-email-err" class="form-error">
+              <span role="img" aria-label="Error">⚠</span>
+              <span>Enter a valid business email in the format name@company.com.</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="en-c-msg">Project Scope &amp; Throughput *</label>
+            <textarea
+              class="form-control"
+              id="en-c-msg"
+              name="message"
+              rows="4"
+              required
+              minlength="12"
+              data-error="en-c-msg-err"
+            ></textarea>
+            <div id="en-c-msg-err" class="form-error">
+              <span role="img" aria-label="Error">⚠</span>
+              <span>Please describe your surface treatment requirements (at least 12 characters).</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Submit Engineering Inquiry</button>
+          <p id="en-c-status" class="ok-msg" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .en-contact {
+    padding-block: clamp(3rem, 5vw, 4.75rem);
+  }
+  .en-contact-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 2.5rem 3.5rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .en-contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .en-info {
+    display: grid;
+    gap: 1rem;
+  }
+  .en-cards {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .card {
+    padding: 1.1rem 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-card);
+    display: grid;
+    gap: 0.2rem;
+  }
+  .card strong {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--accent-oxide);
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+  .en-form-card {
+    padding: 1.75rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-card);
+  }
+  .en-form-card h2 {
+    font-size: 1.35rem;
+    margin-block-end: 1.15rem;
+  }
+  .validated-form {
+    display: grid;
+    gap: 1rem;
+  }
+  .ok-msg {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-card);
+    background: #eaf6ef;
+    border: 1px solid var(--status-valid);
+    color: #0e4f32;
+    font-size: 0.88rem;
+  }
+</style>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const preselect = params.get('product');
+  const msg = document.getElementById('en-c-msg') as HTMLTextAreaElement | null;
+  if (preselect && msg && !msg.value) {
+    msg.value = `[System Code: ${preselect}] Technical specification & quote request: `;
+  }
+
+  const form = document.getElementById('en-contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('en-c-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) return;
+    if (status) {
+      status.hidden = false;
+      status.textContent = '✓ Inquiry logged. Our engineering team will respond within 24 hours (demo simulation).';
+    }
+    form.reset();
+  });
+</script>

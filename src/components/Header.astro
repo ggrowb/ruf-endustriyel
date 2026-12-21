@@ -1,0 +1,846 @@
+---
+import {
+  companyInfo,
+  productsEn,
+  productsTr,
+  type Locale,
+} from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale?: Locale;
+  currentPath?: string;
+}
+
+const { locale = 'tr', currentPath = '/' } = Astro.props;
+const products = locale === 'en' ? productsEn : productsTr;
+
+const slogan =
+  locale === 'en'
+    ? 'Expert Engineering in Automated Surface Treatment & Industrial Systems'
+    : 'Endüstriyel Otomasyon ve Yüzey İşlem Teknolojilerinde Uzman Kuruluş';
+
+const navLabels =
+  locale === 'en'
+    ? {
+        home: 'Home',
+        about: 'About Us',
+        products: 'Products',
+        allProducts: 'View Complete Systems Overview',
+        references: 'References',
+        hr: 'Human Resources',
+        contact: 'Contact',
+        menu: 'Menu',
+        primaryAria: 'Primary navigation',
+      }
+    : {
+        home: 'Ana Sayfa',
+        about: 'Hakkımızda',
+        products: 'Ürünler',
+        allProducts: 'Tüm Ürün ve Sistem Kataloğu',
+        references: 'Referanslar',
+        hr: 'İnsan Kaynakları',
+        contact: 'İletişim',
+        menu: 'Menü',
+        primaryAria: 'Ana navigasyon',
+      };
+
+const routes =
+  locale === 'en'
+    ? {
+        home: withBase('/en/'),
+        about: withBase('/en/about/'),
+        products: withBase('/en/products/'),
+        references: withBase('/en/references/'),
+        hr: withBase('/en/careers/'),
+        contact: withBase('/en/contact/'),
+      }
+    : {
+        home: withBase('/'),
+        about: withBase('/hakkimizda/'),
+        products: withBase('/urunler/'),
+        references: withBase('/referanslar/'),
+        hr: withBase('/insan-kaynaklari/'),
+        contact: withBase('/iletisim/'),
+      };
+
+const normalize = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const activePath = normalize(currentPath);
+const isCurrent = (target: string) => activePath === normalize(target);
+const isProductsSection = activePath.startsWith(normalize(routes.products));
+---
+
+<header class="site-header is-wide" id="site-header">
+  <!-- Top Utility Bar (Plaspas layout structure, styled in Synchro deep obsidian) -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p class="utility-slogan">
+        <span class="utility-dot" aria-hidden="true"></span>
+        <span>{slogan}</span>
+      </p>
+
+      <div class="utility-actions">
+        <a class="utility-link" href={companyInfo.phoneHref}>
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>{companyInfo.phoneDisplay}</span>
+        </a>
+
+        <span class="utility-sep" aria-hidden="true">/</span>
+
+        <a class="utility-link" href={`mailto:${companyInfo.email}`}>
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>{companyInfo.email}</span>
+        </a>
+
+        <div class="lang-pill" role="group" aria-label={locale === 'en' ? 'Language selector' : 'Dil seçimi'}>
+          <a
+            href={withBase('/')}
+            class:list={['lang-option', { 'is-active': locale === 'tr' }]}
+            aria-current={locale === 'tr' ? 'true' : undefined}
+            hreflang="tr"
+          >
+            TR
+          </a>
+          <a
+            href={withBase('/en/')}
+            class:list={['lang-option', { 'is-active': locale === 'en' }]}
+            aria-current={locale === 'en' ? 'true' : undefined}
+            hreflang="en"
+          >
+            EN
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header Bar (Plaspas brand + 6-item navigation + 13-item Products dropdown, Dairy Food Bulgaria pill rhythm) -->
+  <div class="nav-bar">
+    <div class="container header-inner" id="header-measure-row">
+      <a class="brand-mark" href={routes.home}>
+        <span class="brand-emblem" aria-hidden="true">
+          <span class="brand-emblem-r">R</span>
+          <span class="brand-emblem-tick"></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">RUF ENDÜSTRİYEL</span>
+          <span class="brand-sub">SİSTEMLER &amp; OTOMASYON</span>
+        </span>
+        <span class="brand-years" title={locale === 'en' ? '28 Years of Engineering' : '28. Yıl Mühendislik Deneyimi'}>
+          {locale === 'en' ? `${companyInfo.yearsActive} YRS` : `${companyInfo.yearsActive}. YIL`}
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label={navLabels.primaryAria}>
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+          <span>{navLabels.menu}</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu">
+          <li>
+            <a
+              class="nav-link"
+              href={routes.home}
+              aria-current={isCurrent(routes.home) ? 'page' : undefined}
+            >
+              {navLabels.home}
+            </a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href={routes.about}
+              aria-current={isCurrent(routes.about) ? 'page' : undefined}
+            >
+              {navLabels.about}
+            </a>
+          </li>
+          <li class="nav-dropdown">
+            <button
+              class:list={['dropdown-trigger', { 'is-section-active': isProductsSection }]}
+              type="button"
+              aria-expanded="false"
+              aria-controls="products-submenu"
+              popovertarget="products-submenu"
+            >
+              <span>{navLabels.products}</span>
+              <svg class="chevron-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul id="products-submenu" class="dropdown-list">
+              <li class="dropdown-overview-item">
+                <a
+                  href={routes.products}
+                  aria-current={isCurrent(routes.products) ? 'page' : undefined}
+                >
+                  <span class="dropdown-code">ALL // 13</span>
+                  <span>{navLabels.allProducts}</span>
+                </a>
+              </li>
+              {products.map((prod, idx) => (
+                <li>
+                  <a href={`${routes.products}#${prod.slug}`}>
+                    <span class="dropdown-code">{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{prod.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href={routes.references}
+              aria-current={isCurrent(routes.references) ? 'page' : undefined}
+            >
+              {navLabels.references}
+            </a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href={routes.hr}
+              aria-current={isCurrent(routes.hr) ? 'page' : undefined}
+            >
+              {navLabels.hr}
+            </a>
+          </li>
+          <li>
+            <a
+              class="nav-link nav-link--contact"
+              href={routes.contact}
+              aria-current={isCurrent(routes.contact) ? 'page' : undefined}
+            >
+              {navLabels.contact}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 100;
+    background: rgba(247, 249, 252, 0.92);
+    backdrop-filter: blur(12px);
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+
+  .site-header.is-measuring * {
+    transition: none !important;
+  }
+
+  /* Utility Bar */
+  .utility-bar {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    border-block-end: 1px solid rgba(226, 232, 245, 0.1);
+  }
+
+  .utility-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding-block: 0.45rem;
+  }
+
+  .utility-slogan {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-on-dark);
+  }
+
+  .utility-dot {
+    inline-size: 0.42rem;
+    block-size: 0.42rem;
+    border-radius: 50%;
+    background-color: var(--accent-oxide);
+    flex-shrink: 0;
+  }
+
+  .utility-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    gap: 0.75rem;
+    margin-inline-start: auto;
+  }
+
+  .utility-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    color: var(--ink-on-dark-muted);
+    transition: color 0.18s ease;
+  }
+
+  .utility-link:hover {
+    color: #ffffff;
+  }
+
+  .utility-sep {
+    opacity: 0.35;
+  }
+
+  .lang-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem;
+    border-radius: var(--radius-pill);
+    background: rgba(226, 232, 245, 0.08);
+    border: 1px solid rgba(226, 232, 245, 0.18);
+  }
+
+  .lang-option {
+    padding: 0.14rem 0.52rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-on-dark-muted);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .lang-option.is-active {
+    background-color: var(--accent-oxide);
+    color: #ffffff;
+  }
+
+  /* Main Navigation Bar */
+  .nav-bar {
+    padding-block: 0.85rem;
+    transition: padding-block 0.25s var(--ease-precision);
+  }
+
+  /* Scroll-driven subtle header compacting (Modern Web Guidance `shrinking-header-on-scroll`) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes compact-nav {
+        to {
+          padding-block: 0.48rem;
+        }
+      }
+
+      .nav-bar {
+        animation: compact-nav auto linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 0px 140px;
+      }
+    }
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: safe center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Brand Identity */
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-emblem {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 2.45rem;
+    block-size: 2.45rem;
+    border-radius: 0.4rem;
+    background-color: var(--bg-obsidian);
+    color: var(--bg-paper);
+    border: 1px solid var(--rule-on-dark);
+  }
+
+  .brand-emblem-r {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 118;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.04em;
+  }
+
+  .brand-emblem-tick {
+    position: absolute;
+    inset-block-start: 0.32rem;
+    inset-inline-end: 0.32rem;
+    inline-size: 0.34rem;
+    block-size: 0.34rem;
+    background-color: var(--accent-oxide);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-title {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 112;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink-strong);
+  }
+
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    margin-block-start: 0.18rem;
+  }
+
+  .brand-years {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.58rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(184, 76, 62, 0.11);
+    border: 1px solid rgba(184, 76, 62, 0.42);
+    color: var(--accent-oxide);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  /* Collapsed Popover Navigation (Default & Narrow Viewport per Modern Web Guidance `navbar`) */
+  .menu-button {
+    anchor-name: --menu-button;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--rule-strong);
+    background-color: var(--bg-card);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+
+  .site-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0.85rem;
+    position: fixed;
+    inset: auto;
+    inset-block-start: 6.75rem;
+    inset-block-start: anchor(--menu-button bottom);
+    inset-inline-end: 1rem;
+    inline-size: min(88dvw, 24rem);
+    max-inline-size: calc(100dvw - 2rem);
+    block-size: fit-content;
+    max-block-size: calc(100dvh - 7.5rem);
+    margin-block-start: 0.5rem;
+    overflow-y: auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 45px rgba(7, 11, 17, 0.16);
+  }
+
+  .nav-link,
+  .dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.38rem;
+    inline-size: 100%;
+    padding: 0.58rem 0.88rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-body);
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
+  .nav-link:hover,
+  .dropdown-trigger:hover {
+    background-color: var(--bg-stone);
+    color: var(--ink-strong);
+  }
+
+  /* Current Page Indicator: shape + border + high-contrast accent (not color alone, WCAG 1.4.1) */
+  .nav-link[aria-current='page'],
+  .dropdown-trigger.is-section-active {
+    background-color: var(--bg-obsidian);
+    color: #ffffff;
+    border-color: var(--bg-obsidian);
+  }
+
+  .nav-link[aria-current='page']::before {
+    content: '';
+    inline-size: 0.36rem;
+    block-size: 0.36rem;
+    border-radius: 50%;
+    background-color: var(--accent-oxide);
+  }
+
+  .nav-link--contact:not([aria-current='page']) {
+    border-color: var(--rule-strong);
+  }
+
+  .chevron-icon {
+    transition: transform 0.2s var(--ease-precision);
+  }
+
+  .dropdown-trigger[aria-expanded='true'] .chevron-icon {
+    transform: rotate(180deg);
+  }
+
+  /* 13-Item Products Submenu */
+  .dropdown-list {
+    list-style: none;
+    margin: 0.35rem 0 0.35rem 0.5rem;
+    padding: 0.45rem;
+    border-inline-start: 2px solid var(--rule-subtle);
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .dropdown-list[hidden] {
+    display: none;
+  }
+
+  .dropdown-list a {
+    display: grid;
+    grid-template-columns: 2.3rem 1fr;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.35rem;
+    font-size: 0.83rem;
+    line-height: 1.35;
+    white-space: normal;
+    color: var(--ink-body);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .dropdown-list a:hover {
+    background-color: var(--bg-stone);
+    color: var(--ink-strong);
+  }
+
+  .dropdown-overview-item {
+    border-block-end: 1px solid var(--rule-subtle);
+    padding-block-end: 0.3rem;
+    margin-block-end: 0.2rem;
+  }
+
+  .dropdown-overview-item a {
+    grid-template-columns: auto 1fr;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .dropdown-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-oxide);
+  }
+
+  /* Wide Layout: Pill Inline Navigation + Floating Popover Dropdown */
+  .site-header.is-wide .menu-button {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0.22rem;
+    background-color: var(--bg-stone);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-pill);
+    box-shadow: none;
+  }
+
+  .site-header.is-wide .site-menu::backdrop {
+    display: none;
+  }
+
+  .site-header.is-wide .dropdown-list[popover] {
+    position: absolute;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline;
+    inset: auto;
+    height: auto;
+    inline-size: min(92dvw, 38rem);
+    max-block-size: min(76dvh, 34rem);
+    margin: 0.55rem 0 0;
+    padding: 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 0.75rem;
+    background-color: var(--bg-card);
+    box-shadow: 0 24px 54px rgba(7, 11, 17, 0.18);
+    overflow-y: auto;
+  }
+
+  @supports not (position-area: block-end) {
+    .site-header.is-wide .dropdown-list[popover] {
+      position: fixed;
+      margin: 0;
+    }
+  }
+
+  .site-header.is-wide .dropdown-list:not(:is(:popover-open, .\:popover-open)) {
+    display: none;
+  }
+
+  .site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.5rem;
+  }
+
+  .site-header.is-wide .dropdown-overview-item {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 720px) {
+    .utility-slogan,
+    .utility-sep {
+      display: none;
+    }
+    .utility-actions {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+    .brand-years {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .utility-link[href^='mailto:'] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Responsive intrinsic navbar measurement & popover state sync (Modern Web Guidance `navbar`)
+  const header = document.getElementById('site-header');
+  const inner = document.getElementById('header-measure-row');
+  const siteMenu = document.getElementById('site-menu');
+  const dropdownItem = header?.querySelector<HTMLLIElement>('.nav-dropdown');
+  const submenuTrigger = dropdownItem?.querySelector<HTMLButtonElement>('.dropdown-trigger');
+  const submenu = document.getElementById('products-submenu');
+
+  if (header && inner && siteMenu && submenuTrigger && submenu && dropdownItem) {
+    let lastCollapsedWidth = 0;
+    let hoverPreview = false;
+
+    const syncLayout = (forceMeasure = false) => {
+      const currentlyWide = header.classList.contains('is-wide');
+      const currentWidth = header.clientWidth;
+
+      if (!currentlyWide && !forceMeasure && currentWidth <= lastCollapsedWidth) {
+        return;
+      }
+
+      const wasMobileMenuOpen =
+        !currentlyWide && siteMenu.hasAttribute('popover') && siteMenu.matches(':popover-open');
+
+      header.classList.add('is-measuring', 'is-wide');
+      siteMenu.removeAttribute('popover');
+
+      const fits = inner.scrollWidth <= inner.clientWidth;
+
+      if (fits) {
+        header.classList.add('is-wide');
+        siteMenu.removeAttribute('popover');
+        submenu.setAttribute('popover', 'auto');
+        submenu.hidden = false;
+        submenuTrigger.setAttribute('aria-expanded', 'false');
+      } else {
+        lastCollapsedWidth = currentWidth;
+        header.classList.remove('is-wide');
+        siteMenu.setAttribute('popover', 'auto');
+        submenu.removeAttribute('popover');
+        submenu.hidden = true;
+        submenuTrigger.setAttribute('aria-expanded', 'false');
+        if (wasMobileMenuOpen) {
+          try {
+            siteMenu.showPopover();
+          } catch {
+            // Polyfill may still be initializing
+          }
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    syncLayout(true);
+
+    const ro = new ResizeObserver(() => syncLayout(false));
+    ro.observe(header);
+    ro.observe(siteMenu);
+
+    // Wide submenu native toggle event -> sync aria-expanded + fallback positioning if no CSS Anchor Positioning
+    submenu.addEventListener('toggle', (event) => {
+      const toggleEvent = event as ToggleEvent;
+      const isOpen = toggleEvent.newState === 'open';
+      submenuTrigger.setAttribute('aria-expanded', String(isOpen));
+      if (!isOpen) hoverPreview = false;
+
+      if (
+        isOpen &&
+        header.classList.contains('is-wide') &&
+        !CSS.supports('position-area', 'block-end')
+      ) {
+        const triggerRect = submenuTrigger.getBoundingClientRect();
+        const menuRect = submenu.getBoundingClientRect();
+        let top = triggerRect.bottom + 8;
+        if (top + menuRect.height > window.innerHeight - 12) {
+          top = Math.max(12, triggerRect.top - menuRect.height - 8);
+        }
+        const left = Math.min(
+          Math.max(12, triggerRect.right - menuRect.width),
+          window.innerWidth - menuRect.width - 12
+        );
+        submenu.style.top = `${top}px`;
+        submenu.style.left = `${left}px`;
+      }
+    });
+
+    // Narrow layout disclosure click + wide hover-pinning
+    submenuTrigger.addEventListener('click', (event) => {
+      if (header.classList.contains('is-wide')) {
+        if (hoverPreview) {
+          hoverPreview = false;
+          event.preventDefault();
+        }
+        return;
+      }
+      event.preventDefault();
+      const willShow = submenu.hidden;
+      submenu.hidden = !willShow;
+      submenuTrigger.setAttribute('aria-expanded', String(willShow));
+    });
+
+    // Close popover when clicking an anchor link inside
+    submenu.addEventListener('click', (event) => {
+      if ((event.target as Element | null)?.closest('a')) {
+        if (submenu.hasAttribute('popover') && submenu.matches(':popover-open')) {
+          submenu.hidePopover();
+        }
+        if (siteMenu.hasAttribute('popover') && siteMenu.matches(':popover-open')) {
+          siteMenu.hidePopover();
+        }
+      }
+    });
+
+    // Wide layout hover preview (Modern Web Guidance `navbar` hover preview pattern)
+    dropdownItem.addEventListener('pointerenter', (event) => {
+      if (
+        header.classList.contains('is-wide') &&
+        window.matchMedia('(hover: hover)').matches &&
+        event.pointerType !== 'touch' &&
+        submenu.hasAttribute('popover') &&
+        !submenu.matches(':popover-open')
+      ) {
+        try {
+          (submenu as HTMLElement & { showPopover: (opts?: unknown) => void }).showPopover({
+            source: submenuTrigger,
+          });
+          hoverPreview = true;
+        } catch {
+          submenu.showPopover();
+          hoverPreview = true;
+        }
+      }
+    });
+
+    dropdownItem.addEventListener('pointerleave', (event) => {
+      if (
+        hoverPreview &&
+        event.pointerType !== 'touch' &&
+        submenu.hasAttribute('popover') &&
+        submenu.matches(':popover-open')
+      ) {
+        submenu.hidePopover();
+        hoverPreview = false;
+      }
+    });
+
+    dropdownItem.addEventListener('focusout', (event) => {
+      const related = event.relatedTarget as Node | null;
+      if (
+        header.classList.contains('is-wide') &&
+        related &&
+        !dropdownItem.contains(related) &&
+        submenu.hasAttribute('popover') &&
+        submenu.matches(':popover-open')
+      ) {
+        submenu.hidePopover();
+      }
+    });
+  }
+</script>

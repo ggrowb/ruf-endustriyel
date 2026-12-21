@@ -1,0 +1,17 @@
+{
+  "name": "ruf-endustriyel-sistemler",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Ruf Endüstriyel Sistemler — Endüstriyel Yüzey İşlem, Otomasyon ve Kaplama Tesisleri",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@oddbird/popover-polyfill": "^0.6.1",
+    "astro": "^5.5.0"
+  }
+}

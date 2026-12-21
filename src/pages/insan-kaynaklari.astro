@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { companyInfo } from '../data/site';
+import { withBase } from '../utils/paths';
+
+const openRoles = [
+  { code: 'ENG-01', title: 'Kıdemli Proses & Makina Tasarım Mühendisi', dept: '3D CAD / Mühendislik', loc: 'Tuzla OSB, İstanbul' },
+  { code: 'AUT-02', title: 'PLC & SCADA Otomasyon Mühendisi (Siemens TIA)', dept: 'Otomasyon & Yazılım', loc: 'Tuzla OSB / Yurt Dışı Saha' },
+  { code: 'PRD-03', title: 'Termoplastik (PP/PVDF) & TIG Kaynak Uzmanı', dept: 'Üretim Atölyesi', loc: 'Tuzla OSB, İstanbul' },
+];
+---
+
+<BaseLayout
+  title="İnsan Kaynakları"
+  locale="tr"
+  currentPath={withBase('/insan-kaynaklari/')}
+>
+  <PageHeader
+    code="KARİYER // MÜHENDİSLİK EKİBİ"
+    eyebrow="İNSAN KAYNAKLARI"
+    title="İnsan Kaynakları"
+    lead=" Endüstriyel yüzey işlem ve otomasyon teknolojilerinin geleceğini birlikte inşa edeceğimiz mühendis ve teknik uzmanları ekibimize bekliyoruz."
+    locale="tr"
+  />
+
+  <section class="hr-section">
+    <div class="container hr-grid reveal-block">
+      <div class="roles-column">
+        <span class="eyebrow">AÇIK POZİSYONLAR</span>
+        <h2>Aktif Mühendislik ve Üretim İlanları</h2>
+        <div class="roles-list">
+          {openRoles.map((role) => (
+            <article class="role-card">
+              <div class="role-meta">
+                <span class="role-code">{role.code}</span>
+                <span>{role.dept}</span>
+                <span>· {role.loc}</span>
+              </div>
+              <h3>{role.title}</h3>
+            </article>
+          ))}
+        </div>
+        <p class="hr-note">
+          Genel başvurularınız için formu doldurabilir veya özgeçmişinizi doğrudan
+          <a href={`mailto:${companyInfo.hrEmail}`}>{companyInfo.hrEmail}</a> adresine iletebilirsiniz.
+        </p>
+      </div>
+
+      <!-- Validated Application Form (:user-invalid per Modern Web Guidance) -->
+      <div class="form-card">
+        <h2>İş Başvuru Formu</h2>
+        <form class="validated-form" id="hr-form">
+          <div class="form-field">
+            <label class="form-label" for="hr-name">Ad Soyad *</label>
+            <span id="hr-name-hint" class="form-hint">Kimlikte yer alan tam adınız</span>
+            <input
+              class="form-control"
+              type="text"
+              id="hr-name"
+              name="fullName"
+              required
+              minlength="3"
+              autocomplete="name"
+              aria-describedby="hr-name-hint"
+              data-error="hr-name-error"
+            />
+            <div id="hr-name-error" class="form-error">
+              <span role="img" aria-label="Hata">⚠</span>
+              <span>Lütfen en az 3 karakterden oluşan ad ve soyadınızı girin.</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="hr-email">E-Posta Adresi *</label>
+            <span id="hr-email-hint" class="form-hint">Örnek: ad.soyad@ornek.com</span>
+            <input
+              class="form-control"
+              type="email"
+              id="hr-email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-describedby="hr-email-hint"
+              data-error="hr-email-error"
+            />
+            <div id="hr-email-error" class="form-error">
+              <span role="img" aria-label="Hata">⚠</span>
+              <span>Lütfen ad@ornek.com formatında geçerli bir e-posta adresi girin.</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="hr-role">Başvurulan Pozisyon *</label>
+            <select
+              class="form-control"
+              id="hr-role"
+              name="position"
+              required
+              data-error="hr-role-error"
+            >
+              <option value="">Pozisyon seçiniz...</option>
+              {openRoles.map((r) => (
+                <option value={r.code}>{r.code} — {r.title}</option>
+              ))}
+              <option value="GENEL">Genel Mühendislik / Üretim Başvurusu</option>
+            </select>
+            <div id="hr-role-error" class="form-error">
+              <span role="img" aria-label="Hata">⚠</span>
+              <span>Lütfen başvurmak istediğiniz pozisyonu listeden seçin.</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="hr-summary">Deneyim &amp; Ön Yazı *</label>
+            <span id="hr-summary-hint" class="form-hint">Uzmanlık alanlarınızı kısaca özetleyin (en az 15 karakter)</span>
+            <textarea
+              class="form-control"
+              id="hr-summary"
+              name="summary"
+              rows="4"
+              required
+              minlength="15"
+              aria-describedby="hr-summary-hint"
+              data-error="hr-summary-error"
+            ></textarea>
+            <div id="hr-summary-error" class="form-error">
+              <span role="img" aria-label="Hata">⚠</span>
+              <span>Lütfen deneyiminizi en az 15 karakter ile kısaca açıklayın.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Başvuruyu Gönder</button>
+          <p id="hr-status" class="submit-feedback" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hr-section {
+    padding-block: clamp(3rem, 5vw, 4.75rem);
+  }
+
+  .hr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 2.5rem 3.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .hr-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .roles-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .roles-list {
+    display: grid;
+    gap: 0.85rem;
+    margin-block-start: 0.35rem;
+  }
+
+  .role-card {
+    padding: 1.15rem 1.3rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-card);
+  }
+
+  .role-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    margin-block-end: 0.4rem;
+  }
+
+  .role-code {
+    color: var(--accent-oxide);
+    font-weight: 600;
+  }
+
+  .role-card h3 {
+    font-size: 1.08rem;
+  }
+
+  .hr-note {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .hr-note a {
+    color: var(--accent-oxide);
+    font-weight: 600;
+  }
+
+  .form-card {
+    padding: 1.75rem;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-card);
+  }
+
+  .form-card h2 {
+    font-size: 1.35rem;
+    margin-block-end: 1.2rem;
+  }
+
+  .validated-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .submit-feedback {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-card);
+    background-color: #eaf6ef;
+    border: 1px solid var(--status-valid);
+    color: #0e4f32;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('hr-form') as HTMLFormElement | null;
+  const status = document.getElementById('hr-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) return;
+    if (status) {
+      status.hidden = false;
+      status.textContent =
+        '✓ Başvurunuz İnsan Kaynakları birimimize kaydedildi. Örnek demo modunda e-posta gönderimi simüle edilmiştir.';
+    }
+    form.reset();
+  });
+</script>

@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { companyInfo } from '../../data/site';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout
+  title="Human Resources"
+  locale="en"
+  currentPath={withBase('/en/careers/')}
+>
+  <PageHeader
+    code="CAREERS // ENGINEERING TEAM"
+    eyebrow="HUMAN RESOURCES"
+    title="Human Resources"
+    lead="Join our mechanical design, thermoplastic fabrication, and PLC/SCADA automation teams in Tuzla Industrial Zone, Istanbul."
+    locale="en"
+  />
+
+  <section class="en-hr">
+    <div class="container en-hr-box reveal-block">
+      <h2>Submit an Engineering Application</h2>
+      <p>Send your application below or email your CV directly to <a href={`mailto:${companyInfo.hrEmail}`}>{companyInfo.hrEmail}</a>.</p>
+
+      <form class="validated-form" id="en-hr-form">
+        <div class="form-field">
+          <label class="form-label" for="en-hr-name">Full Name *</label>
+          <span id="en-hr-name-hint" class="form-hint">Minimum 3 characters</span>
+          <input
+            class="form-control"
+            type="text"
+            id="en-hr-name"
+            name="fullName"
+            required
+            minlength="3"
+            autocomplete="name"
+            aria-describedby="en-hr-name-hint"
+            data-error="en-hr-name-err"
+          />
+          <div id="en-hr-name-err" class="form-error">
+            <span role="img" aria-label="Error">⚠</span>
+            <span>Please enter your full name (at least 3 characters).</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="en-hr-email">Email Address *</label>
+          <span id="en-hr-email-hint" class="form-hint">Format: name@domain.com</span>
+          <input
+            class="form-control"
+            type="email"
+            id="en-hr-email"
+            name="email"
+            required
+            autocomplete="email"
+            aria-describedby="en-hr-email-hint"
+            data-error="en-hr-email-err"
+          />
+          <div id="en-hr-email-err" class="form-error">
+            <span role="img" aria-label="Error">⚠</span>
+            <span>Enter an email address in the format name@domain.com.</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="en-hr-notes">Discipline &amp; Summary *</label>
+          <textarea
+            class="form-control"
+            id="en-hr-notes"
+            name="summary"
+            rows="4"
+            required
+            minlength="12"
+            data-error="en-hr-notes-err"
+          ></textarea>
+          <div id="en-hr-notes-err" class="form-error">
+            <span role="img" aria-label="Error">⚠</span>
+            <span>Please provide a brief summary of your engineering background (at least 12 characters).</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Send Application</button>
+        <p id="en-hr-status" class="ok-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .en-hr {
+    padding-block: clamp(3rem, 5vw, 4.75rem);
+  }
+  .en-hr-box {
+    max-inline-size: 42rem;
+    padding: 2rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-card);
+    display: grid;
+    gap: 1rem;
+  }
+  .en-hr-box a {
+    color: var(--accent-oxide);
+    font-weight: 600;
+  }
+  .validated-form {
+    display: grid;
+    gap: 1rem;
+    margin-block-start: 0.5rem;
+  }
+  .ok-msg {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-card);
+    background: #eaf6ef;
+    border: 1px solid var(--status-valid);
+    color: #0e4f32;
+    font-size: 0.88rem;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('en-hr-form') as HTMLFormElement | null;
+  const status = document.getElementById('en-hr-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) return;
+    if (status) {
+      status.hidden = false;
+      status.textContent = '✓ Application recorded by Human Resources (demo simulation).';
+    }
+    form.reset();
+  });
+</script>

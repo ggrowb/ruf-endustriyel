@@ -1,0 +1,231 @@
+---
+import { referencesList, type Locale } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'tr' } = Astro.props;
+
+const ui =
+  locale === 'en'
+    ? {
+        label: 'TRUSTED INDUSTRIAL REFERENCES // 18 COUNTRIES',
+        pause: 'Pause ticker',
+        play: 'Play ticker',
+        allRefs: 'All References',
+        href: withBase('/en/references/'),
+      }
+    : {
+        label: 'ENDÜSTRİYEL REFERANS AĞI // 18 ÜLKE',
+        pause: 'Akışı duraklat',
+        play: 'Akışı oynat',
+        allRefs: 'Tüm Referanslar',
+        href: withBase('/referanslar/'),
+      };
+---
+
+<section
+  class="reference-band"
+  aria-label={locale === 'en' ? 'Industrial partner references' : 'Endüstriyel referanslarımız'}
+  data-pause-text={ui.pause}
+  data-play-text={ui.play}
+>
+  <div class="container reference-top">
+    <span class="eyebrow">{ui.label}</span>
+    <div class="reference-actions">
+      <button type="button" class="ticker-toggle" data-ticker-toggle>
+        {ui.pause}
+      </button>
+      <a class="reference-all-link" href={ui.href}>
+        <span>{ui.allRefs}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Plaspas 7-column desktop infinite horizontal partner strip -->
+  <div class="ticker-viewport">
+    <div class="ticker-track" data-ticker-track>
+      {[...referencesList, ...referencesList].map((partner, idx) => (
+        <div
+          class="partner-badge"
+          aria-hidden={idx >= referencesList.length ? 'true' : undefined}
+        >
+          <span class="partner-monogram" aria-hidden="true">{partner.monogram}</span>
+          <span class="partner-meta">
+            <span class="partner-name">{partner.name}</span>
+            <span class="partner-country">{locale === 'en' ? partner.countryEn : partner.country} · {partner.year}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .reference-band {
+    background-color: var(--bg-paper);
+    padding-block: 2rem 2.35rem;
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+
+  .reference-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .reference-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .ticker-toggle {
+    padding: 0.25rem 0.68rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule-strong);
+    background: var(--bg-card);
+    color: var(--ink-body);
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .ticker-toggle:hover {
+    background-color: var(--ink-strong);
+    color: #ffffff;
+  }
+
+  .reference-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-strong);
+  }
+
+  .reference-all-link:hover {
+    color: var(--accent-oxide);
+  }
+
+  .ticker-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 6%,
+      #000 94%,
+      transparent 100%
+    );
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 1.15rem;
+    inline-size: max-content;
+    padding-inline: 1.25rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: partner-marquee 38s linear infinite;
+    }
+  }
+
+  .ticker-track.is-paused {
+    animation-play-state: paused;
+  }
+
+  @keyframes partner-marquee {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  .partner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.72rem;
+    min-inline-size: 13.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-card);
+  }
+
+  .partner-monogram {
+    display: grid;
+    place-items: center;
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    border-radius: 0.28rem;
+    background-color: var(--bg-stone);
+    border: 1px solid var(--rule-subtle);
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 115;
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--bg-anodic);
+    flex-shrink: 0;
+  }
+
+  .partner-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .partner-name {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 106;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink-strong);
+  }
+
+  .partner-country {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    margin-block-start: 0.14rem;
+  }
+</style>
+
+<script>
+  const band = document.querySelector<HTMLElement>('.reference-band');
+  const track = band?.querySelector<HTMLElement>('[data-ticker-track]');
+  const btn = band?.querySelector<HTMLButtonElement>('[data-ticker-toggle]');
+
+  if (band && track && btn) {
+    const pauseText = band.dataset.pauseText || 'Pause';
+    const playText = band.dataset.playText || 'Play';
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const update = () => {
+      track.classList.toggle('is-paused', paused);
+      btn.textContent = paused ? playText : pauseText;
+    };
+
+    update();
+
+    btn.addEventListener('click', () => {
+      paused = !paused;
+      update();
+    });
+  }
+</script>

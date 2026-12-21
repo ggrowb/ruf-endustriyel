@@ -1,0 +1,268 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { companyInfo, type Locale } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  title: string;
+  description?: string;
+  locale?: Locale;
+  currentPath?: string;
+  preloadHeroImage?: string;
+}
+
+const {
+  title,
+  description = localeDescription(Astro.props.locale ?? 'tr'),
+  locale = 'tr',
+  currentPath = Astro.url.pathname,
+  preloadHeroImage,
+} = Astro.props;
+
+function localeDescription(loc: Locale) {
+  return loc === 'en'
+    ? 'Ruf Endüstriyel Sistemler — Turnkey automated metal coating plants, thermoplastic & stainless process tanks, gas scrubbers, and PLC/SCADA automation.'
+    : 'Ruf Endüstriyel Sistemler — Tam otomatik yüzey kaplama tesisleri, PP/PVDF/Paslanmaz proses tankları, gaz yıkama üniteleri ve PLC/SCADA otomasyon sistemleri.';
+}
+
+const skipText = locale === 'en' ? 'Skip to main content' : 'Ana içeriğe geç';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} — {companyInfo.name}</title>
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <!-- Unique Non-AI Industrial Typography: Archivo (Variable Width) + IBM Plex Sans + IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    {preloadHeroImage && (
+      <link
+        rel="preload"
+        as="image"
+        href={withBase(preloadHeroImage)}
+        fetchpriority="high"
+      />
+    )}
+
+    <!-- Cross-Document View Transition render-blocking stability (Modern Web Guidance) -->
+    <link rel="expect" href="#main-content" blocking="render" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{skipText}</a>
+
+    <Header locale={locale} currentPath={currentPath} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+
+    <script>
+      // 1. Conditional Popover API polyfill (Modern Web Guidance `navbar` mandatory feature check)
+      if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        import('@oddbird/popover-polyfill');
+      }
+
+      // 2. Progressive IntersectionObserver fallback when native CSS view() timeline is unavailable
+      if (
+        !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+        window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+      ) {
+        const blocks = document.querySelectorAll<HTMLElement>('.reveal-block');
+        blocks.forEach((el) => el.classList.add('reveal-fallback-pending'));
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-fallback-visible');
+                obs.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        );
+
+        blocks.forEach((el) => observer.observe(el));
+      }
+
+      // 3. Consistent ARIA experience & :user-invalid fallback for forms (Modern Web Guidance)
+      const initFormValidation = () => {
+        const controls = document.querySelectorAll<
+          HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+        >('.validated-form input, .validated-form select, .validated-form textarea');
+        if (!controls.length) return;
+
+        const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+        const dirtyState = new WeakMap<Element, { hasInteracted: boolean; hasBlurred: boolean }>();
+        const flagged = new WeakSet<Element>();
+        const announced = new WeakSet<Element>();
+
+        let announcer = document.getElementById('form-live-announcer');
+        if (!announcer) {
+          announcer = document.createElement('div');
+          announcer.id = 'form-live-announcer';
+          announcer.setAttribute('aria-live', 'polite');
+          announcer.className = 'visually-hidden';
+          document.body.append(announcer);
+        }
+
+        let announceTimer: number | undefined;
+        let announcedField: Element | null = null;
+
+        const linkError = (el: HTMLElement, shown: boolean) => {
+          const errorId = el.dataset.error;
+          if (!errorId) return;
+          const ids = (el.getAttribute('aria-describedby') || '')
+            .split(/\s+/)
+            .filter((id) => id && id !== errorId);
+          if (shown) ids.push(errorId);
+          if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+          else el.removeAttribute('aria-describedby');
+        };
+
+        const spokenText = (node: Element) => {
+          const copy = node.cloneNode(true) as Element;
+          copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+          copy.querySelectorAll('[role="img"][aria-label]').forEach((n) =>
+            n.replaceWith(`${n.getAttribute('aria-label')}: `)
+          );
+          return (copy.textContent || '').replace(/\s+/g, ' ').trim();
+        };
+
+        const announceError = (
+          el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+        ) => {
+          const errorId = el.dataset.error;
+          if (!errorId) return;
+          const error = document.getElementById(errorId);
+          if (!error || !announcer) return;
+          const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+          window.clearTimeout(announceTimer);
+          announcer.textContent = '';
+          announcedField = el;
+          announceTimer = window.setTimeout(() => {
+            if (announcer) announcer.textContent = label + spokenText(error);
+          }, 500);
+        };
+
+        const syncField = (
+          target: EventTarget | null,
+          announce = false,
+          forceDirty = false
+        ) => {
+          if (
+            !(
+              target instanceof HTMLInputElement ||
+              target instanceof HTMLSelectElement ||
+              target instanceof HTMLTextAreaElement
+            )
+          ) {
+            return;
+          }
+
+          let invalid = false;
+          if (supportsUserInvalid) {
+            invalid = target.matches(':user-invalid');
+          } else {
+            const state = dirtyState.get(target) || {
+              hasInteracted: false,
+              hasBlurred: false,
+            };
+            if (forceDirty || (state.hasInteracted && state.hasBlurred)) {
+              invalid = !target.validity.valid;
+              target.classList.toggle('user-invalid-fallback', invalid);
+              target.classList.toggle('user-valid-fallback', !invalid);
+            }
+          }
+
+          if (invalid) {
+            if (announce && !announced.has(target)) {
+              announceError(target);
+              announced.add(target);
+            }
+            target.setAttribute('aria-invalid', 'true');
+            linkError(target, true);
+            flagged.add(target);
+          } else if (flagged.has(target) || target.getAttribute('aria-invalid') !== 'true') {
+            target.setAttribute('aria-invalid', 'false');
+            linkError(target, false);
+            flagged.delete(target);
+            announced.delete(target);
+            if (announcedField === target && announcer) {
+              window.clearTimeout(announceTimer);
+              announcer.textContent = '';
+            }
+          }
+        };
+
+        controls.forEach((el) => syncField(el));
+
+        document.addEventListener(
+          'blur',
+          (e) => {
+            if (!supportsUserInvalid && e.target instanceof Element) {
+              const st = dirtyState.get(e.target) || {
+                hasInteracted: false,
+                hasBlurred: false,
+              };
+              st.hasBlurred = true;
+              dirtyState.set(e.target, st);
+            }
+            syncField(e.target, true);
+          },
+          true
+        );
+
+        document.addEventListener('input', (e) => {
+          if (!supportsUserInvalid && e.target instanceof Element) {
+            const st = dirtyState.get(e.target) || {
+              hasInteracted: false,
+              hasBlurred: false,
+            };
+            st.hasInteracted = true;
+            dirtyState.set(e.target, st);
+          }
+          syncField(e.target, false);
+        });
+
+        document.addEventListener(
+          'change',
+          (e) => {
+            syncField(e.target, true);
+          },
+          true
+        );
+
+        document.addEventListener(
+          'invalid',
+          (e) => {
+            if (e.target instanceof Element) {
+              dirtyState.set(e.target, { hasInteracted: true, hasBlurred: true });
+              announced.add(e.target);
+            }
+            syncField(e.target, false, true);
+          },
+          true
+        );
+      };
+
+      initFormValidation();
+    </script>
+  </body>
+</html>

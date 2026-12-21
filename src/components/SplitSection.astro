@@ -1,0 +1,304 @@
+---
+import { withBase } from '../utils/paths';
+
+interface SpecBadge {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  id?: string;
+  index: string;
+  eyebrow: string;
+  heading: string;
+  headingLevel?: 'h1' | 'h2' | 'h3';
+  paragraphs: string[];
+  image: string;
+  imageAlt: string;
+  imagePosition?: 'right' | 'left';
+  theme?: 'stone' | 'anodic';
+  specs?: SpecBadge[];
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  id,
+  index,
+  eyebrow,
+  heading,
+  headingLevel = 'h2',
+  paragraphs,
+  image,
+  imageAlt,
+  imagePosition = 'right',
+  theme = 'stone',
+  specs = [],
+  ctaLabel,
+  ctaHref,
+} = Astro.props;
+
+const HeadingTag = headingLevel;
+const isDark = theme === 'anodic';
+---
+
+<section
+  id={id}
+  class:list={[
+    'split-band',
+    isDark ? 'split-band--anodic' : 'split-band--stone',
+  ]}
+>
+  <div
+    class:list={[
+      'container split-grid reveal-block',
+      { 'split-grid--image-left': imagePosition === 'left' },
+    ]}
+  >
+    <div class="split-copy">
+      <div class="split-header">
+        <span class="split-numeral" aria-hidden="true">{index}</span>
+        <span class:list={['eyebrow', { 'eyebrow--on-dark': isDark }]}>{eyebrow}</span>
+      </div>
+
+      <HeadingTag class:list={['split-title', { 'split-title--on-dark': isDark }]}>
+        {heading}
+      </HeadingTag>
+
+      <div class="split-prose">
+        {paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+
+      {specs.length > 0 && (
+        <dl class="split-specs">
+          {specs.map((spec) => (
+            <div class="split-spec-item">
+              <dt>{spec.label}</dt>
+              <dd>{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {ctaLabel && ctaHref && (
+        <div class="split-action">
+          <a
+            href={withBase(ctaHref)}
+            class:list={['btn', isDark ? 'btn--on-dark' : 'btn--outline']}
+          >
+            <span>{ctaLabel}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      )}
+    </div>
+
+    <div class="split-media">
+      <div class="media-frame">
+        <span class="corner-tick corner-tick--tl" aria-hidden="true"></span>
+        <span class="corner-tick corner-tick--br" aria-hidden="true"></span>
+        <img
+          src={withBase(image)}
+          alt={imageAlt}
+          width="960"
+          height="720"
+          loading="lazy"
+        />
+        <div class="media-caption-bar">
+          <span>REF // {index}</span>
+          <span>RUF ENG. SPEC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split-band {
+    padding-block: clamp(3.5rem, 6vw, 5.75rem);
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+
+  .split-band--stone {
+    background-color: var(--bg-stone);
+    color: var(--ink-body);
+  }
+
+  /* Full-bleed Anodic Steel Cobalt (Plaspas full-bleed blue section reimagined via Synchro & Webestica) */
+  .split-band--anodic {
+    background:
+      radial-gradient(circle at 16% 18%, rgba(59, 103, 140, 0.24), transparent 52%),
+      linear-gradient(135deg, var(--bg-anodic-deep) 0%, var(--bg-anodic) 58%, #142c46 100%);
+    color: var(--ink-on-dark-muted);
+    border-block-end-color: var(--rule-on-dark);
+  }
+
+  .split-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(2rem, 4.5vw, 4.25rem);
+  }
+
+  /* Maintain natural DOM order (heading then media) while positioning media left on desktop */
+  @media (min-width: 900px) {
+    .split-grid--image-left .split-media {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .split-grid--image-left .split-copy {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .split-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .split-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .split-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .split-numeral {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.18rem 0.52rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink-strong);
+  }
+
+  .split-band--anodic .split-numeral {
+    border-color: rgba(226, 232, 245, 0.3);
+    color: var(--ink-on-dark);
+  }
+
+  .split-title {
+    font-size: clamp(1.95rem, 1.35rem + 2vw, 2.85rem);
+    font-weight: 700;
+  }
+
+  .split-title--on-dark {
+    color: var(--ink-on-dark);
+  }
+
+  .split-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    font-size: 0.98rem;
+    line-height: 1.68;
+  }
+
+  .split-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0.45rem 0 0;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--rule-subtle);
+  }
+
+  .split-band--anodic .split-specs {
+    border-block-start-color: rgba(226, 232, 245, 0.18);
+  }
+
+  .split-spec-item dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .split-band--anodic .split-spec-item dt {
+    color: var(--ink-on-dark-muted);
+  }
+
+  .split-spec-item dd {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .split-band--anodic .split-spec-item dd {
+    color: #ffffff;
+  }
+
+  .split-action {
+    margin-block-start: 0.35rem;
+  }
+
+  /* Precision Blueprint Media Frame */
+  .media-frame {
+    position: relative;
+    padding: 0.55rem;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-card);
+  }
+
+  .split-band--anodic .media-frame {
+    background-color: var(--bg-anodic-card);
+    border-color: var(--rule-on-dark);
+  }
+
+  .media-frame img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.2rem;
+  }
+
+  .media-caption-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0.25rem 0.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .split-band--anodic .media-caption-bar {
+    color: var(--ink-on-dark-muted);
+  }
+
+  .corner-tick {
+    position: absolute;
+    inline-size: 0.65rem;
+    block-size: 0.65rem;
+    border-color: var(--accent-oxide);
+    pointer-events: none;
+  }
+
+  .corner-tick--tl {
+    inset-block-start: -1px;
+    inset-inline-start: -1px;
+    border-block-start: 2px solid var(--accent-oxide);
+    border-inline-start: 2px solid var(--accent-oxide);
+  }
+
+  .corner-tick--br {
+    inset-block-end: -1px;
+    inset-inline-end: -1px;
+    border-block-end: 2px solid var(--accent-oxide);
+    border-inline-end: 2px solid var(--accent-oxide);
+  }
+</style>

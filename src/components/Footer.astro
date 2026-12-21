@@ -1,0 +1,168 @@
+---
+import { companyInfo, type Locale } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'tr' } = Astro.props;
+
+const t =
+  locale === 'en'
+    ? {
+        brochureTag: 'CORPORATE BROCHURE (CANVA + PDF)',
+        brochurePdf: 'Download A4 Catalog (PDF)',
+        brochureCanva: 'Open Digital Brochure',
+        copyright: `© ${new Date().getFullYear()} ${companyInfo.legalName}`,
+        credit: 'Industrial Systems & Surface Engineering · Tuzla OSB / Istanbul',
+      }
+    : {
+        brochureTag: 'KURUMSAL KATALOG (CANVA + PDF)',
+        brochurePdf: 'A4 Katalog İndir (PDF)',
+        brochureCanva: 'Dijital Katalog (Canva)',
+        copyright: `© ${new Date().getFullYear()} ${companyInfo.legalName}`,
+        credit: 'Endüstriyel Yüzey İşlem & Otomasyon Mühendisliği · Tuzla OSB / İstanbul',
+      };
+---
+
+<footer class="site-footer">
+  <!-- Compact Architectural Spec Strip above Plaspas-style clean 2-column Copyright Bar -->
+  <div class="footer-spec-band">
+    <div class="container footer-spec-inner">
+      <div class="footer-identity">
+        <span class="footer-brand">{companyInfo.name}</span>
+        <span class="footer-address">{companyInfo.address}</span>
+      </div>
+
+      <div class="footer-contact-chips">
+        <a class="footer-chip" href={companyInfo.phoneHref}>{companyInfo.phoneDisplay}</a>
+        <a class="footer-chip" href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a>
+        <a
+          class="footer-chip footer-chip--accent"
+          href={withBase(companyInfo.brochurePdfPath)}
+          download
+        >
+          <span>{t.brochurePdf}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        {companyInfo.canvaBrochureUrl && (
+          <a
+            class="footer-chip"
+            href={companyInfo.canvaBrochureUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{t.brochureCanva}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <!-- Plaspas-style Two-Column Copyright Bar -->
+  <div class="copyright-bar">
+    <div class="container copyright-inner">
+      <p>{t.copyright}</p>
+      <p class="copyright-right">{t.credit}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-paper);
+    color: var(--ink-muted);
+  }
+
+  .footer-spec-band {
+    background-color: var(--bg-stone);
+    border-block-end: 1px solid var(--rule-subtle);
+    padding-block: 1.35rem;
+  }
+
+  .footer-spec-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .footer-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 110;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ink-strong);
+  }
+
+  .footer-address {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-contact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .footer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.8rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule-strong);
+    background-color: var(--bg-card);
+    color: var(--ink-strong);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .footer-chip:hover {
+    background-color: var(--bg-obsidian);
+    color: #ffffff;
+    border-color: var(--bg-obsidian);
+  }
+
+  .footer-chip--accent {
+    background-color: var(--accent-oxide);
+    border-color: var(--accent-oxide);
+    color: #ffffff;
+  }
+
+  .footer-chip--accent:hover {
+    background-color: var(--accent-oxide-hover);
+    border-color: var(--accent-oxide-hover);
+  }
+
+  .copyright-bar {
+    background-color: var(--bg-card);
+    padding-block: 1rem;
+  }
+
+  .copyright-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .copyright-right {
+    color: var(--ink-body);
+  }
+</style>

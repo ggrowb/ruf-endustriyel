@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ReferenceStrip from '../components/ReferenceStrip.astro';
+import { companyInfo } from '../data/site';
+import { withBase } from '../utils/paths';
+
+const milestones = [
+  { year: '1998', title: 'Kuruluş & Termoplastik Tank İmalatı', desc: 'İstanbul’da kimyasal proses tankları ve manuel galvanoteknik hat üretimiyle faaliyetlere başlandı.' },
+  { year: '2006', title: 'Tam Otomatik Portal & PLC Entegrasyonu', desc: 'İlk çift hızlı servo portal taşıyıcılı ve SCADA izlemeli tam otomatik çinko kaplama tesisi devreye alındı.' },
+  { year: '2015', title: 'Tuzla OSB 8.500 m² Üretim Kampüsü', desc: 'CNC plaka işleme, otomatik alın kaynak hattı ve gaz yıkama scrubber test istasyonu yeni fabrikaya taşındı.' },
+  { year: '2026', title: '18 Ülkeye Anahtar Teslim İhracat', desc: 'Avrupa otomotiv, savunma ve havacılık tedarik zincirinde 140’tan fazla aktif yüzey işlem hattına ulaşıldı.' },
+];
+---
+
+<BaseLayout
+  title="Hakkımızda"
+  locale="tr"
+  currentPath={withBase('/hakkimizda/')}
+>
+  <PageHeader
+    code="KURUMSAL // 1998"
+    eyebrow="MÜHENDİSLİK MİRASI & ÜRETİM GÜCÜ"
+    title="Hakkımızda"
+    lead="28 yılı aşkın süredir yüzey işlem, elektrokaplama, eloksal ve endüstriyel çevre teknolojilerinde tasarımdan devreye almaya kadar tek elden mühendislik çözümleri üretiyoruz."
+    locale="tr"
+  />
+
+  <section class="about-section">
+    <div class="container about-grid reveal-block">
+      <div class="about-prose">
+        <span class="eyebrow">RUF ENDÜSTRİYEL SİSTEMLER</span>
+        <h2>Ağır Sanayi Dayanıklılığı ile Hassas Proses Otomasyonunu Birleştiriyoruz</h2>
+        <p>
+          <strong>{companyInfo.name}</strong>, otomotiv, havacılık, savunma sanayi, enerji ve bağlantı elemanları sektörleri için uluslararası normlarda tam otomatik yüzey kaplama tesisleri, kimyasal gaz yıkama sistemleri ve atık su geri kazanım üniteleri tasarlayıp üreten uzman bir mühendislik kuruluşudur.
+        </p>
+        <p>
+          Almanya ve Avrupa mühendislik standartlarıyla (DVS 2205, DVS 2207, EN ISO 12100 ve TA-Luft) uyumlu üretim metodolojimiz sayesinde, yüksek korozif ortamlarda dahi on yıllarca güvenle çalışan düşük enerji tüketimli tesisler kuruyoruz.
+        </p>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <span class="metric-val">28+</span>
+            <span class="metric-lbl">Yıllık Deneyim</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">140+</span>
+            <span class="metric-lbl">Kurulu Tesis</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">8.500 m²</span>
+            <span class="metric-lbl">Üretim Tesisi</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">18</span>
+            <span class="metric-lbl">İhracat Ülkesi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canva Corporate Brochure Card -->
+      <aside class="brochure-card" aria-label="Kurumsal Katalog">
+        <div class="brochure-preview">
+          <img
+            src={withBase('/images/canva-brochure-preview.png')}
+            alt="Ruf Endüstriyel Sistemler A4 Kurumsal Broşür Önizlemesi"
+            width="376"
+            height="531"
+            loading="lazy"
+          />
+        </div>
+        <div class="brochure-info">
+          <span class="eyebrow">KURUMSAL DOKÜMAN</span>
+          <h3>Teknik Tanıtım Broşürü</h3>
+          <p>Tasarım, üretim ve anahtar teslim kurulum yetkinliklerimizi içeren A4 kurumsal föyümüzü indirin veya Canva üzerinden inceleyin.</p>
+          <div class="brochure-btns">
+            <a class="btn btn--primary" href={withBase(companyInfo.brochurePdfPath)} download>
+              <span>PDF İndir (A4)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              class="btn btn--outline"
+              href={companyInfo.canvaBrochureUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Canva’da Aç</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="timeline-band">
+    <div class="container reveal-block">
+      <span class="eyebrow">KİLOMETRE TAŞLARI</span>
+      <h2 class="timeline-heading">Mühendislik Yolculuğumuz</h2>
+      <div class="timeline-grid">
+        {milestones.map((item) => (
+          <article class="timeline-card">
+            <span class="timeline-year">{item.year}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ReferenceStrip locale="tr" />
+</BaseLayout>
+
+<style>
+  .about-section {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 2.5rem 3.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 940px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .about-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .about-prose h2 {
+    font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem);
+  }
+
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.85rem;
+    margin-block-start: 0.85rem;
+  }
+
+  .metric-box {
+    padding: 1.05rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .metric-val {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 112;
+    font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.55rem);
+    font-weight: 800;
+    color: var(--bg-anodic);
+    white-space: nowrap;
+  }
+
+  .metric-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .brochure-card {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-card);
+    align-items: center;
+  }
+
+  @media (max-width: 560px) {
+    .brochure-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .brochure-preview {
+    border: 1px solid var(--rule-subtle);
+    border-radius: 0.25rem;
+    overflow: clip;
+    background: var(--bg-obsidian);
+  }
+
+  .brochure-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .brochure-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .brochure-info p {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .brochure-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .timeline-band {
+    background-color: var(--bg-paper);
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+
+  .timeline-heading {
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+    margin-block: 0.5rem 2rem;
+  }
+
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  .timeline-card {
+    padding: 1.35rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .timeline-year {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-oxide);
+  }
+
+  .timeline-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .timeline-card p {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+</style>

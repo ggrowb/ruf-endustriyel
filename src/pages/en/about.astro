@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ReferenceStrip from '../../components/ReferenceStrip.astro';
+import { companyInfo } from '../../data/site';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout
+  title="About Us"
+  locale="en"
+  currentPath={withBase('/en/about/')}
+>
+  <PageHeader
+    code="CORPORATE // EST. 1998"
+    eyebrow="ENGINEERING HERITAGE & MANUFACTURING"
+    title="About Us"
+    lead="For over 28 years, we have designed, fabricated, and commissioned turnkey surface treatment, electroplating, anodizing, and environmental plants worldwide."
+    locale="en"
+  />
+
+  <section class="en-about-band">
+    <div class="container en-about-grid reveal-block">
+      <div class="en-about-copy">
+        <span class="eyebrow">RUF ENDÜSTRİYEL SİSTEMLER</span>
+        <h2>Heavy Industrial Durability Paired with Precision Process Automation</h2>
+        <p>
+          <strong>{companyInfo.name}</strong> engineers custom automated metal coating lines, wet gas scrubbing towers, and closed-loop wastewater treatment plants for automotive, aerospace, defense, energy, and fastener manufacturers.
+        </p>
+        <p>
+          Built strictly to DVS 2205, DVS 2207, EN ISO 12100, and TA-Luft standards inside our 8,500 m² Tuzla Industrial Zone facility, our systems operate reliably for decades in highly corrosive chemical environments.
+        </p>
+      </div>
+
+      <aside class="en-brochure">
+        <img
+          src={withBase('/images/canva-brochure-preview.png')}
+          alt="Ruf Endustriyel Sistemler Corporate Brochure Preview"
+          width="376"
+          height="531"
+          loading="lazy"
+        />
+        <div>
+          <span class="eyebrow">CORPORATE BROCHURE</span>
+          <h3>Capabilities &amp; Systems Overview</h3>
+          <p>Download our A4 technical flyer or open the interactive Canva brochure.</p>
+          <div class="en-brochure-actions">
+            <a class="btn btn--primary" href={withBase(companyInfo.brochurePdfPath)} download>
+              <span>Download PDF</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn btn--outline" href={companyInfo.canvaBrochureUrl} target="_blank" rel="noopener noreferrer">
+              <span>View in Canva</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <ReferenceStrip locale="en" />
+</BaseLayout>
+
+<style>
+  .en-about-band {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+  .en-about-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 2.5rem 3.5rem;
+    align-items: center;
+  }
+  @media (max-width: 920px) {
+    .en-about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .en-about-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .en-about-copy h2 {
+    font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem);
+  }
+  .en-brochure {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1.2rem;
+    padding: 1.25rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-card);
+    align-items: center;
+  }
+  @media (max-width: 540px) {
+    .en-brochure {
+      grid-template-columns: 1fr;
+    }
+  }
+  .en-brochure h3 {
+    font-size: 1.15rem;
+    margin-block: 0.35rem;
+  }
+  .en-brochure p {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-block-end: 0.75rem;
+  }
+  .en-brochure-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

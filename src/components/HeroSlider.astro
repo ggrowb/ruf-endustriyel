@@ -1,0 +1,387 @@
+---
+import { heroSlidesEn, heroSlidesTr, type Locale } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'tr' } = Astro.props;
+const slides = locale === 'en' ? heroSlidesEn : heroSlidesTr;
+
+const ui =
+  locale === 'en'
+    ? {
+        regionLabel: 'Featured industrial facilities showcase',
+        prev: 'Previous slide',
+        next: 'Next slide',
+        pause: 'Pause',
+        play: 'Play',
+        ctaPrimary: 'Explore 13 Systems',
+        ctaSecondary: 'Technical Inquiry',
+        productsHref: withBase('/en/products/'),
+        contactHref: withBase('/en/contact/'),
+      }
+    : {
+        regionLabel: 'Öne çıkan endüstriyel tesis vitrini',
+        prev: 'Önceki görsel',
+        next: 'Sonraki görsel',
+        pause: 'Duraklat',
+        play: 'Oynat',
+        ctaPrimary: '13 Ürün & Sistem',
+        ctaSecondary: 'Teknik Teklif Al',
+        productsHref: withBase('/urunler/'),
+        contactHref: withBase('/iletisim/'),
+      };
+---
+
+<section
+  class="hero-showcase"
+  aria-roledescription="carousel"
+  aria-label={ui.regionLabel}
+  data-pause-label={ui.pause}
+  data-play-label={ui.play}
+>
+  <div class="hero-stage">
+    {slides.map((slide, index) => (
+      <figure
+        class:list={['hero-slide', { 'is-active': index === 0 }]}
+        data-slide-index={index}
+        aria-hidden={index === 0 ? 'false' : 'true'}
+      >
+        <img
+          src={withBase(slide.image)}
+          alt={slide.alt}
+          width="1600"
+          height="900"
+          fetchpriority={index === 0 ? 'high' : 'low'}
+          decoding={index === 0 ? 'sync' : 'async'}
+        />
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <figcaption class="container hero-overlay">
+          <div class="hero-panel">
+            <div class="hero-meta-row">
+              <span class="hero-index">{slide.id} / {String(slides.length).padStart(2, '0')}</span>
+              <span class="hero-tag">{slide.tag}</span>
+              <span class="hero-metric">{slide.metric}</span>
+            </div>
+
+            <p class="hero-headline display-heading">{slide.title}</p>
+            <p class="hero-caption">{slide.caption}</p>
+
+            <div class="hero-cta-row">
+              <a class="btn btn--primary" href={ui.productsHref}>
+                <span>{ui.ctaPrimary}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--on-dark" href={ui.contactHref}>
+                <span>{ui.ctaSecondary}</span>
+              </a>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <!-- Minimal Pill Controls Bar (WCAG 2.2.2 Pause/Play + Slide Selection) -->
+  <div class="container hero-controls-wrap">
+    <div class="hero-controls">
+      <div class="hero-dots" role="group" aria-label={locale === 'en' ? 'Choose slide' : 'Slayt seçimi'}>
+        {slides.map((slide, index) => (
+          <button
+            type="button"
+            class:list={['hero-dot', { 'is-active': index === 0 }]}
+            data-goto={index}
+            aria-label={`${slide.id}: ${slide.tag}`}
+            aria-current={index === 0 ? 'true' : undefined}
+          >
+            <span>{slide.id}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="hero-transport">
+        <button type="button" class="transport-btn" data-hero-prev aria-label={ui.prev}>
+          <span aria-hidden="true">←</span>
+        </button>
+        <button type="button" class="transport-btn transport-btn--pause" data-hero-toggle>
+          {ui.pause}
+        </button>
+        <button type="button" class="transport-btn" data-hero-next aria-label={ui.next}>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-showcase {
+    position: relative;
+    inline-size: 100%;
+    block-size: clamp(31rem, 74dvh, 46.5rem); /* Mirrors Plaspas ~750px full-bleed hero proportion */
+    background-color: var(--bg-obsidian);
+    color: var(--ink-on-dark);
+    overflow: clip;
+    border-block-end: 1px solid var(--rule-on-dark);
+  }
+
+  .hero-stage {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.7s var(--ease-precision);
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  .hero-slide img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center;
+    aspect-ratio: 16 / 9;
+    transform: scale(1.015);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-slide img {
+      transition: transform 6.5s linear;
+    }
+    .hero-slide.is-active img {
+      transform: scale(1.055);
+    }
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 11, 17, 0.25) 0%,
+        rgba(7, 11, 17, 0.42) 48%,
+        rgba(7, 11, 17, 0.88) 100%
+      ),
+      linear-gradient(90deg, rgba(7, 11, 17, 0.78) 0%, rgba(7, 11, 17, 0.12) 68%);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: clamp(4.25rem, 7dvh, 5.5rem);
+    z-index: 3;
+  }
+
+  .hero-panel {
+    max-inline-size: 44rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-index {
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-oxide);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .hero-tag {
+    color: var(--ink-on-dark);
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: rgba(7, 11, 17, 0.62);
+    border: 1px solid rgba(226, 232, 245, 0.24);
+  }
+
+  .hero-metric {
+    color: var(--ink-on-dark-muted);
+    padding-inline-start: 0.25rem;
+  }
+
+  .hero-headline {
+    color: #ffffff;
+    font-size: clamp(1.85rem, 1.15rem + 2.5vw, 3.35rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-caption {
+    color: var(--ink-on-dark-muted);
+    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.08rem);
+    max-inline-size: 38rem;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 0.35rem;
+  }
+
+  .hero-controls-wrap {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 1.1rem;
+    z-index: 5;
+  }
+
+  .hero-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid rgba(226, 232, 245, 0.2);
+  }
+
+  .hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .hero-dot {
+    padding: 0.28rem 0.68rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(226, 232, 245, 0.28);
+    background: rgba(7, 11, 17, 0.55);
+    color: var(--ink-on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .hero-dot.is-active {
+    background-color: #ffffff;
+    color: var(--bg-obsidian);
+    border-color: #ffffff;
+    font-weight: 600;
+  }
+
+  .hero-transport {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .transport-btn {
+    padding: 0.28rem 0.72rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(226, 232, 245, 0.32);
+    background: rgba(7, 11, 17, 0.62);
+    color: var(--ink-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .transport-btn:hover {
+    background-color: var(--ink-on-dark);
+    color: var(--bg-obsidian);
+  }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero-showcase');
+  if (hero) {
+    const slides = Array.from(hero.querySelectorAll<HTMLElement>('.hero-slide'));
+    const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>('.hero-dot'));
+    const prevBtn = hero.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const nextBtn = hero.querySelector<HTMLButtonElement>('[data-hero-next]');
+    const toggleBtn = hero.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+
+    const pauseLabel = hero.dataset.pauseLabel || 'Pause';
+    const playLabel = hero.dataset.playLabel || 'Play';
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let current = 0;
+    let paused = prefersReduced;
+    let timer: number | undefined;
+
+    const showSlide = (nextIdx: number) => {
+      current = (nextIdx + slides.length) % slides.length;
+      slides.forEach((slide, idx) => {
+        const active = idx === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((dot, idx) => {
+        const active = idx === current;
+        dot.classList.toggle('is-active', active);
+        if (active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+
+    const syncToggleLabel = () => {
+      // Per Modern Web Guidance `motion`: change button label between Pause and Play, do NOT set aria-pressed
+      if (toggleBtn) toggleBtn.textContent = paused ? playLabel : pauseLabel;
+    };
+
+    const startTimer = () => {
+      window.clearInterval(timer);
+      if (!paused) {
+        timer = window.setInterval(() => showSlide(current + 1), 5800);
+      }
+    };
+
+    syncToggleLabel();
+    startTimer();
+
+    prevBtn?.addEventListener('click', () => {
+      showSlide(current - 1);
+      startTimer();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      showSlide(current + 1);
+      startTimer();
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      paused = !paused;
+      syncToggleLabel();
+      startTimer();
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        showSlide(idx);
+        startTimer();
+      });
+    });
+  }
+</script>

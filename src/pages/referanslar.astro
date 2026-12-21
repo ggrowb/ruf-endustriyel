@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ReferenceStrip from '../components/ReferenceStrip.astro';
+import { referencesList } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Referanslar"
+  locale="tr"
+  currentPath={withBase('/referanslar/')}
+>
+  <PageHeader
+    code="PORTFÖY // GLOBAL KURULUMLAR"
+    eyebrow="SEÇİLİ ENDÜSTRİYEL PROJELER"
+    title="Referanslar"
+    lead="Otomotiv, savunma, havacılık, bağlantı elemanları ve enerji sektörlerinde yurt içi ve yurt dışında devreye aldığımız seçili anahtar teslim tesisler."
+    locale="tr"
+  />
+
+  <section class="refs-section">
+    <div class="container reveal-block">
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Referans projeler tablosu">
+        <table class="refs-table">
+          <thead>
+            <tr>
+              <th scope="col">Kod</th>
+              <th scope="col">Kuruluş</th>
+              <th scope="col">Sektör</th>
+              <th scope="col">Kurulan Sistem</th>
+              <th scope="col">Ülke</th>
+              <th scope="col">Yıl</th>
+            </tr>
+          </thead>
+          <tbody>
+            {referencesList.map((ref) => (
+              <tr>
+                <td class="mono-cell">{ref.monogram}</td>
+                <td class="strong-cell">{ref.name}</td>
+                <td>{ref.sector}</td>
+                <td>{ref.system}</td>
+                <td>{ref.country}</td>
+                <td class="mono-cell">{ref.year}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <ReferenceStrip locale="tr" />
+</BaseLayout>
+
+<style>
+  .refs-section {
+    padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  .table-wrapper {
+    background-color: var(--bg-card);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-card);
+    overflow-x: auto;
+  }
+
+  .refs-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    min-inline-size: 44rem;
+    font-size: 0.92rem;
+  }
+
+  .refs-table th,
+  .refs-table td {
+    text-align: start;
+    padding: 0.95rem 1.15rem;
+    border-block-end: 1px solid var(--rule-subtle);
+  }
+
+  .refs-table th {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .refs-table tbody tr:hover {
+    background-color: var(--bg-paper);
+  }
+
+  .mono-cell {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-oxide);
+    font-weight: 600;
+  }
+
+  .strong-cell {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 106;
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+</style>
