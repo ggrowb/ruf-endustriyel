@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroSlider from '../../components/HeroSlider.astro';
+import ProcessTelemetry from '../../components/ProcessTelemetry.astro';
 import SplitSection from '../../components/SplitSection.astro';
+import SystemsSpotlight from '../../components/SystemsSpotlight.astro';
 import ReferenceStrip from '../../components/ReferenceStrip.astro';
 import { withBase } from '../../utils/paths';
 ---
@@ -12,10 +14,10 @@ import { withBase } from '../../utils/paths';
   currentPath={withBase('/en/')}
   preloadHeroImage="/images/hero-plant-1.jpg"
 >
-  <!-- Section 1: Full-Bleed Facility Hero Slider (Plaspas Section 1) -->
   <HeroSlider locale="en" />
 
-  <!-- Section 2: "Design" — 50/50 Split on Cool Industrial Stone (Plaspas Section 2) -->
+  <ProcessTelemetry locale="en" />
+
   <SplitSection
     id="design"
     index="01"
@@ -26,6 +28,8 @@ import { withBase } from '../../utils/paths';
     imagePosition="right"
     image="/images/section-design.jpg"
     imageAlt="Ruf Endustriyel Sistemler 3D CAD engineering and process simulation workstation"
+    enableCadXray={true}
+    xrayLabel="CAD X-RAY // DRAG"
     paragraphs={[
       'Ruf Endüstriyel Sistemler engineers every automated surface finishing and electroplating facility from the ground up around part geometry, hourly throughput targets, and plant layout constraints. Using 3D CAD assemblies and finite-element (FEM) tank calculations, tank statics, exhaust airflows, and transporter trajectories are digitally verified prior to fabrication.',
       'Through dynamic Timeway cycle simulations, bath dwell times, drip intervals, and utility consumption are balanced for maximum repeatability and strict adherence to EN ISO 12100 and DVS 2205 engineering standards.',
@@ -39,7 +43,6 @@ import { withBase } from '../../utils/paths';
     ctaHref="/en/about/"
   />
 
-  <!-- Section 3: "Production" — Full-Bleed Anodic Steel Cobalt 50/50 Split (Plaspas Section 3) -->
   <SplitSection
     id="production"
     index="02"
@@ -63,7 +66,6 @@ import { withBase } from '../../utils/paths';
     ctaHref="/en/products/"
   />
 
-  <!-- Section 4: "Delivery" — 50/50 Split on Cool Industrial Stone (Plaspas Section 4) -->
   <SplitSection
     id="delivery"
     index="03"
@@ -89,6 +91,7 @@ import { withBase } from '../../utils/paths';
     ctaHref="/en/contact/"
   />
 
-  <!-- Section 5: Horizontal Reference Partner Strip (Plaspas Section 5) -->
+  <SystemsSpotlight locale="en" />
+
   <ReferenceStrip locale="en" />
 </BaseLayout>

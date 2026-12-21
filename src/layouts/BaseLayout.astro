@@ -41,11 +41,11 @@ const skipText = locale === 'en' ? 'Skip to main content' : 'Ana içeriğe geç'
 
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
-    <!-- Unique Non-AI Industrial Typography: Archivo (Variable Width) + IBM Plex Sans + IBM Plex Mono -->
+    <!-- Behance-Grade Architectural Typography: Unbounded + Plus Jakarta Sans + IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -58,10 +58,12 @@ const skipText = locale === 'en' ? 'Skip to main content' : 'Ana içeriğe geç'
       />
     )}
 
-    <!-- Cross-Document View Transition render-blocking stability (Modern Web Guidance) -->
     <link rel="expect" href="#main-content" blocking="render" />
   </head>
   <body>
+    <div class="scroll-laser" aria-hidden="true"></div>
+    <div class="cad-cursor" id="cad-cursor" aria-hidden="true"></div>
+
     <a class="skip-link" href="#main-content">{skipText}</a>
 
     <Header locale={locale} currentPath={currentPath} />
@@ -73,15 +75,111 @@ const skipText = locale === 'en' ? 'Skip to main content' : 'Ana içeriğe geç'
     <Footer locale={locale} />
 
     <script>
-      // 1. Conditional Popover API polyfill (Modern Web Guidance `navbar` mandatory feature check)
+      // 1. Conditional Popover API polyfill
       if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
         import('@oddbird/popover-polyfill');
       }
 
-      // 2. Progressive IntersectionObserver fallback when native CSS view() timeline is unavailable
+      // 2. Precision CAD Reticle Cursor + Magnetic Button Micro-Interactions (Fine Pointer Only)
+      const canAnimate = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+      if (canAnimate && isFinePointer) {
+        const cursor = document.getElementById('cad-cursor');
+        if (cursor) {
+          let targetX = -100;
+          let targetY = -100;
+          let currentX = -100;
+          let currentY = -100;
+          let rafId = 0;
+
+          const tick = () => {
+            currentX += (targetX - currentX) * 0.22;
+            currentY += (targetY - currentY) * 0.22;
+            cursor.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+            if (Math.abs(targetX - currentX) > 0.15 || Math.abs(targetY - currentY) > 0.15) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = 0;
+            }
+          };
+
+          window.addEventListener(
+            'pointermove',
+            (e) => {
+              if (e.pointerType === 'touch') return;
+              targetX = e.clientX;
+              targetY = e.clientY;
+              cursor.classList.add('is-visible');
+              const interactive = (e.target as Element | null)?.closest(
+                'a, button, [role="button"], input, select, textarea, .interactive-surface'
+              );
+              cursor.classList.toggle('is-hovering', Boolean(interactive));
+              if (!rafId) rafId = requestAnimationFrame(tick);
+            },
+            { passive: true }
+          );
+
+          document.addEventListener('pointerleave', () => {
+            cursor.classList.remove('is-visible');
+          });
+        }
+
+        // Tactile Magnetic Pull on Primary CTAs & Pill Controls
+        document.querySelectorAll<HTMLElement>('.btn, .magnetic-pill').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            const rect = el.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.26;
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = '';
+          });
+        });
+      }
+
+      // 3. Animated Numeric Counters on Scroll Entry
+      const counters = document.querySelectorAll<HTMLElement>('[data-count-to]');
+      if (counters.length) {
+        const countObserver = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const el = entry.target as HTMLElement;
+              obs.unobserve(el);
+              const target = parseFloat(el.dataset.countTo || '0');
+              const prefix = el.dataset.countPrefix || '';
+              const suffix = el.dataset.countSuffix || '';
+              const decimals = parseInt(el.dataset.countDecimals || '0', 10);
+
+              if (!canAnimate) {
+                el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+                continue;
+              }
+
+              const duration = 1200;
+              const start = performance.now();
+              const step = (now: number) => {
+                const t = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                const val = (target * eased).toFixed(decimals);
+                el.textContent = `${prefix}${val}${suffix}`;
+                if (t < 1) requestAnimationFrame(step);
+              };
+              requestAnimationFrame(step);
+            }
+          },
+          { threshold: 0.35 }
+        );
+        counters.forEach((c) => countObserver.observe(c));
+      }
+
+      // 4. Progressive IntersectionObserver fallback when native CSS view() timeline is unavailable
       if (
         !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-        window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+        canAnimate
       ) {
         const blocks = document.querySelectorAll<HTMLElement>('.reveal-block');
         blocks.forEach((el) => el.classList.add('reveal-fallback-pending'));
@@ -95,13 +193,30 @@ const skipText = locale === 'en' ? 'Skip to main content' : 'Ana içeriğe geç'
               }
             }
           },
-          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+          { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
         );
 
         blocks.forEach((el) => observer.observe(el));
       }
 
-      // 3. Consistent ARIA experience & :user-invalid fallback for forms (Modern Web Guidance)
+      // 5. Scroll laser JS fallback for browsers without animation-timeline: scroll()
+      if (
+        !CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)') &&
+        canAnimate
+      ) {
+        const laser = document.querySelector<HTMLElement>('.scroll-laser');
+        if (laser) {
+          const updateLaser = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            laser.style.scale = `${ratio} 1`;
+          };
+          window.addEventListener('scroll', updateLaser, { passive: true });
+          updateLaser();
+        }
+      }
+
+      // 6. Consistent ARIA experience & :user-invalid fallback for forms
       const initFormValidation = () => {
         const controls = document.querySelectorAll<
           HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement

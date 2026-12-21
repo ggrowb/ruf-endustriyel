@@ -9,6 +9,13 @@ interface Props {
 const { locale = 'tr' } = Astro.props;
 const slides = locale === 'en' ? heroSlidesEn : heroSlidesTr;
 
+const telemetryPresets = [
+  { gantryX: '14.82 m', temp: '62.4 °C', current: '4,850 A', mode: 'AUTO // TIMEWAY' },
+  { gantryX: '22.10 m', temp: '38.0 °C', current: '1,200 A', mode: 'SCRUBBER // pH 7.1' },
+  { gantryX: '06.45 m', temp: '24.5 °C', current: 'SIM-FEM', mode: 'CAD // DVS 2205' },
+  { gantryX: '31.60 m', temp: '54.2 °C', current: '6,400 A', mode: 'SCADA // ONLINE' },
+];
+
 const ui =
   locale === 'en'
     ? {
@@ -18,136 +25,244 @@ const ui =
         pause: 'Pause',
         play: 'Play',
         ctaPrimary: 'Explore 13 Systems',
-        ctaSecondary: 'Technical Inquiry',
+        ctaSecondary: 'Request Engineering Proposal',
         productsHref: withBase('/en/products/'),
         contactHref: withBase('/en/contact/'),
+        hudTitle: 'LIVE PLANT TELEMETRY',
+        lblGantry: 'GANTRY X-POS',
+        lblTemp: 'BATH TEMP',
+        lblCurrent: 'RECTIFIER',
+        lblMode: 'PLC STATE',
+        kpis: [
+          { num: 28, suffix: '+', label: 'Years Engineering' },
+          { num: 140, suffix: '+', label: 'Turnkey Plants' },
+          { num: 18, suffix: '', label: 'Export Countries' },
+          { num: 8500, suffix: ' m²', label: 'Tuzla Facility' },
+        ],
       }
     : {
         regionLabel: 'Öne çıkan endüstriyel tesis vitrini',
-        prev: 'Önceki görsel',
-        next: 'Sonraki görsel',
+        prev: 'Önceki sahne',
+        next: 'Sonraki sahne',
         pause: 'Duraklat',
         play: 'Oynat',
         ctaPrimary: '13 Ürün & Sistem',
-        ctaSecondary: 'Teknik Teklif Al',
+        ctaSecondary: 'Proje Teklifi Al',
         productsHref: withBase('/urunler/'),
         contactHref: withBase('/iletisim/'),
+        hudTitle: 'CANLI HAT TELEMETRİSİ',
+        lblGantry: 'PORTAL KONUM',
+        lblTemp: 'BANYO ISI',
+        lblCurrent: 'REDRESÖR',
+        lblMode: 'PLC MODU',
+        kpis: [
+          { num: 28, suffix: '+', label: 'Yıllık Mühendislik' },
+          { num: 140, suffix: '+', label: 'Kurulu Tesis' },
+          { num: 18, suffix: '', label: 'İhracat Ülkesi' },
+          { num: 8500, suffix: ' m²', label: 'Tuzla Fabrika' },
+        ],
       };
 ---
 
 <section
-  class="hero-showcase"
+  class="hero-theater"
   aria-roledescription="carousel"
   aria-label={ui.regionLabel}
   data-pause-label={ui.pause}
   data-play-label={ui.play}
 >
+  <!-- Architectural Background Grid & Vignette -->
   <div class="hero-stage">
-    {slides.map((slide, index) => (
-      <figure
-        class:list={['hero-slide', { 'is-active': index === 0 }]}
-        data-slide-index={index}
-        aria-hidden={index === 0 ? 'false' : 'true'}
-      >
-        <img
-          src={withBase(slide.image)}
-          alt={slide.alt}
-          width="1600"
-          height="900"
-          fetchpriority={index === 0 ? 'high' : 'low'}
-          decoding={index === 0 ? 'sync' : 'async'}
-        />
-        <div class="hero-vignette" aria-hidden="true"></div>
-
-        <figcaption class="container hero-overlay">
-          <div class="hero-panel">
-            <div class="hero-meta-row">
-              <span class="hero-index">{slide.id} / {String(slides.length).padStart(2, '0')}</span>
-              <span class="hero-tag">{slide.tag}</span>
-              <span class="hero-metric">{slide.metric}</span>
-            </div>
-
-            <p class="hero-headline display-heading">{slide.title}</p>
-            <p class="hero-caption">{slide.caption}</p>
-
-            <div class="hero-cta-row">
-              <a class="btn btn--primary" href={ui.productsHref}>
-                <span>{ui.ctaPrimary}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="btn btn--on-dark" href={ui.contactHref}>
-                <span>{ui.ctaSecondary}</span>
-              </a>
-            </div>
+    {slides.map((slide, index) => {
+      const preset = telemetryPresets[index % telemetryPresets.length];
+      return (
+        <figure
+          class:list={['hero-slide', { 'is-active': index === 0 }]}
+          data-slide-index={index}
+          data-gantry={preset.gantryX}
+          data-temp={preset.temp}
+          data-current={preset.current}
+          data-mode={preset.mode}
+          aria-hidden={index === 0 ? 'false' : 'true'}
+        >
+          <div class="hero-media-shutter">
+            <img
+              src={withBase(slide.image)}
+              alt={slide.alt}
+              width="1600"
+              height="900"
+              fetchpriority={index === 0 ? 'high' : 'low'}
+              decoding={index === 0 ? 'sync' : 'async'}
+            />
           </div>
-        </figcaption>
-      </figure>
-    ))}
+          <div class="hero-atmosphere" aria-hidden="true"></div>
+          <div class="hero-cad-lines" aria-hidden="true"></div>
+
+          <figcaption class="container hero-grid">
+            <div class="hero-copy-col">
+              <div class="hero-badges">
+                <span class="badge-index">{slide.id} // {String(slides.length).padStart(2, '0')}</span>
+                <span class="badge-tag">{slide.tag}</span>
+                <span class="badge-metric">{slide.metric}</span>
+              </div>
+
+              <div class="kinetic-mask">
+                <p class="hero-headline display-heading">{slide.title}</p>
+              </div>
+
+              <div class="kinetic-mask kinetic-mask--delay">
+                <p class="hero-caption">{slide.caption}</p>
+              </div>
+
+              <div class="hero-cta-row">
+                <a class="btn btn--primary" href={ui.productsHref}>
+                  <span>{ui.ctaPrimary}</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="btn btn--on-dark" href={ui.contactHref}>
+                  <span>{ui.ctaSecondary}</span>
+                </a>
+              </div>
+            </div>
+          </figcaption>
+        </figure>
+      );
+    })}
   </div>
 
-  <!-- Minimal Pill Controls Bar (WCAG 2.2.2 Pause/Play + Slide Selection) -->
-  <div class="container hero-controls-wrap">
-    <div class="hero-controls">
-      <div class="hero-dots" role="group" aria-label={locale === 'en' ? 'Choose slide' : 'Slayt seçimi'}>
-        {slides.map((slide, index) => (
-          <button
-            type="button"
-            class:list={['hero-dot', { 'is-active': index === 0 }]}
-            data-goto={index}
-            aria-label={`${slide.id}: ${slide.tag}`}
-            aria-current={index === 0 ? 'true' : undefined}
-          >
-            <span>{slide.id}</span>
-          </button>
+  <!-- Synchro-Style Floating Live Telemetry HUD Console + Shutter Controls -->
+  <div class="container hero-dock-bottom">
+    <div class="telemetry-hud" aria-hidden="true">
+      <div class="hud-header">
+        <span class="hud-led"></span>
+        <span>{ui.hudTitle}</span>
+        <span class="hud-mode" data-hud-mode>{telemetryPresets[0].mode}</span>
+      </div>
+      <div class="hud-readouts">
+        <div class="hud-cell">
+          <span class="hud-lbl">{ui.lblGantry}</span>
+          <strong class="hud-val" data-hud-gantry>{telemetryPresets[0].gantryX}</strong>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">{ui.lblTemp}</span>
+          <strong class="hud-val" data-hud-temp>{telemetryPresets[0].temp}</strong>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">{ui.lblCurrent}</span>
+          <strong class="hud-val" data-hud-current>{telemetryPresets[0].current}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bar">
+      <div class="hero-kpis">
+        {ui.kpis.map((kpi) => (
+          <div class="hero-kpi">
+            <strong
+              class="kpi-num"
+              data-count-to={kpi.num}
+              data-count-suffix={kpi.suffix}
+            >
+              {kpi.num}{kpi.suffix}
+            </strong>
+            <span class="kpi-lbl">{kpi.label}</span>
+          </div>
         ))}
       </div>
 
-      <div class="hero-transport">
-        <button type="button" class="transport-btn" data-hero-prev aria-label={ui.prev}>
-          <span aria-hidden="true">←</span>
-        </button>
-        <button type="button" class="transport-btn transport-btn--pause" data-hero-toggle>
-          {ui.pause}
-        </button>
-        <button type="button" class="transport-btn" data-hero-next aria-label={ui.next}>
-          <span aria-hidden="true">→</span>
-        </button>
+      <div class="hero-controls">
+        <div class="hero-dots" role="group" aria-label={locale === 'en' ? 'Choose slide' : 'Sahne seçimi'}>
+          {slides.map((slide, index) => (
+            <button
+              type="button"
+              class:list={['hero-dot magnetic-pill', { 'is-active': index === 0 }]}
+              data-goto={index}
+              aria-label={`${slide.id}: ${slide.tag}`}
+              aria-current={index === 0 ? 'true' : undefined}
+            >
+              <span>{slide.id}</span>
+              <span class="dot-bar" aria-hidden="true"></span>
+            </button>
+          ))}
+        </div>
+
+        <div class="hero-transport">
+          <button type="button" class="transport-btn magnetic-pill" data-hero-prev aria-label={ui.prev}>
+            <span aria-hidden="true">←</span>
+          </button>
+          <button type="button" class="transport-btn transport-btn--pause magnetic-pill" data-hero-toggle>
+            {ui.pause}
+          </button>
+          <button type="button" class="transport-btn magnetic-pill" data-hero-next aria-label={ui.next}>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .hero-showcase {
+  .hero-theater {
     position: relative;
     inline-size: 100%;
-    block-size: clamp(31rem, 74dvh, 46.5rem); /* Mirrors Plaspas ~750px full-bleed hero proportion */
-    background-color: var(--bg-obsidian);
+    min-block-size: clamp(41rem, 92dvh, 56rem);
+    margin-block-start: -5.4rem; /* Pulls seamlessly under the floating glass pill dock */
+    background-color: var(--bg-void);
     color: var(--ink-on-dark);
     overflow: clip;
-    border-block-end: 1px solid var(--rule-on-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-block-end: 1px solid rgba(182, 204, 235, 0.18);
   }
 
   .hero-stage {
-    position: relative;
-    inline-size: 100%;
-    block-size: 100%;
+    position: absolute;
+    inset: 0;
   }
 
   .hero-slide {
     position: absolute;
     inset: 0;
     margin: 0;
-    opacity: 0;
     pointer-events: none;
     z-index: 1;
-    transition: opacity 0.7s var(--ease-precision);
+    opacity: 0;
+    transition: opacity 0.55s ease;
   }
 
   .hero-slide.is-active {
     opacity: 1;
     pointer-events: auto;
+    z-index: 3;
+  }
+
+  .hero-slide.is-leaving {
+    opacity: 1;
     z-index: 2;
+  }
+
+  /* Geometric Clip-Path Shutter Wipe on Incoming Slide */
+  .hero-media-shutter {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes shutter-wipe-in {
+      from {
+        clip-path: inset(0 0 0 100%);
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    .hero-slide.is-entering .hero-media-shutter {
+      animation: shutter-wipe-in 0.85s var(--ease-dramatic) both;
+    }
   }
 
   .hero-slide img {
@@ -155,112 +270,263 @@ const ui =
     block-size: 100%;
     object-fit: cover;
     object-position: center;
-    aspect-ratio: 16 / 9;
-    transform: scale(1.015);
+    filter: contrast(1.06) saturate(0.92);
+    transform: scale(1.02);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .hero-slide img {
-      transition: transform 6.5s linear;
+      transition: transform 7s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .hero-slide.is-active img {
-      transform: scale(1.055);
+      transform: scale(1.08);
     }
   }
 
-  .hero-vignette {
+  .hero-atmosphere {
     position: absolute;
     inset: 0;
     background:
+      radial-gradient(circle at 76% 28%, rgba(63, 111, 153, 0.24), transparent 48%),
       linear-gradient(
         180deg,
-        rgba(7, 11, 17, 0.25) 0%,
-        rgba(7, 11, 17, 0.42) 48%,
-        rgba(7, 11, 17, 0.88) 100%
+        rgba(5, 8, 13, 0.62) 0%,
+        rgba(5, 8, 13, 0.38) 42%,
+        rgba(5, 8, 13, 0.94) 100%
       ),
-      linear-gradient(90deg, rgba(7, 11, 17, 0.78) 0%, rgba(7, 11, 17, 0.12) 68%);
+      linear-gradient(90deg, rgba(5, 8, 13, 0.88) 0%, rgba(5, 8, 13, 0.24) 72%);
   }
 
-  .hero-overlay {
+  /* Subtle Architectural Blueprint Grid Hairlines over Hero */
+  .hero-cad-lines {
     position: absolute;
-    inset-inline: 0;
-    inset-block-end: clamp(4.25rem, 7dvh, 5.5rem);
-    z-index: 3;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(182, 204, 235, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(182, 204, 235, 0.055) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(circle at 30% 50%, #000 20%, transparent 80%);
+    pointer-events: none;
   }
 
-  .hero-panel {
-    max-inline-size: 44rem;
+  .hero-grid {
+    position: relative;
+    z-index: 4;
+    block-size: 100%;
+    display: flex;
+    align-items: center;
+    padding-block: 7.5rem 11.5rem;
+  }
+
+  .hero-copy-col {
+    max-inline-size: 48rem;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 1.1rem;
   }
 
-  .hero-meta-row {
+  .hero-badges {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  .hero-index {
-    padding: 0.22rem 0.6rem;
+  .badge-index {
+    padding: 0.26rem 0.68rem;
     border-radius: var(--radius-pill);
     background-color: var(--accent-oxide);
     color: #ffffff;
     font-weight: 600;
   }
 
-  .hero-tag {
-    color: var(--ink-on-dark);
-    padding: 0.22rem 0.65rem;
+  .badge-tag {
+    padding: 0.26rem 0.75rem;
     border-radius: var(--radius-pill);
-    background: rgba(7, 11, 17, 0.62);
-    border: 1px solid rgba(226, 232, 245, 0.24);
+    background: rgba(12, 29, 49, 0.72);
+    border: 1px solid rgba(182, 204, 235, 0.28);
+    color: var(--ink-on-dark);
+    backdrop-filter: blur(8px);
   }
 
-  .hero-metric {
-    color: var(--ink-on-dark-muted);
+  .badge-metric {
+    color: #8fd3f4;
     padding-inline-start: 0.25rem;
+  }
+
+  /* Kinetic Clip-Mask Typography Reveal */
+  .kinetic-mask {
+    overflow: clip;
+    padding-block: 0.24rem;
   }
 
   .hero-headline {
     color: #ffffff;
-    font-size: clamp(1.85rem, 1.15rem + 2.5vw, 3.35rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.62rem, 1rem + 2.8vw, 3.55rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.14;
   }
 
   .hero-caption {
     color: var(--ink-on-dark-muted);
-    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.08rem);
-    max-inline-size: 38rem;
+    font-size: clamp(0.98rem, 0.9rem + 0.35vw, 1.14rem);
+    max-inline-size: 40rem;
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes kinetic-up {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 88%, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-slide.is-active .hero-headline {
+      animation: kinetic-up 0.75s var(--ease-precision) both;
+    }
+
+    .hero-slide.is-active .hero-caption {
+      animation: kinetic-up 0.8s 0.1s var(--ease-precision) both;
+    }
+
+    .hero-slide.is-active .hero-cta-row {
+      animation: kinetic-up 0.8s 0.18s var(--ease-precision) both;
+    }
   }
 
   .hero-cta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-block-start: 0.35rem;
+    gap: 0.85rem;
+    margin-block-start: 0.45rem;
   }
 
-  .hero-controls-wrap {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 1.1rem;
-    z-index: 5;
+  /* Bottom Telemetry Console & KPI Bar */
+  .hero-dock-bottom {
+    position: relative;
+    z-index: 6;
+    padding-block-end: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .telemetry-hud {
+    align-self: flex-end;
+    inline-size: min(100%, 27rem);
+    padding: 0.8rem 1rem;
+    border-radius: 0.9rem;
+    background: rgba(8, 13, 21, 0.78);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(182, 204, 235, 0.22);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    font-family: var(--font-mono);
+  }
+
+  .hud-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-on-dark-muted);
+    padding-block-end: 0.55rem;
+    border-block-end: 1px solid rgba(182, 204, 235, 0.14);
+  }
+
+  .hud-led {
+    inline-size: 0.42rem;
+    block-size: 0.42rem;
+    border-radius: 50%;
+    background-color: var(--accent-cyan-cad);
+    box-shadow: 0 0 8px var(--accent-cyan-cad);
+  }
+
+  .hud-mode {
+    margin-inline-start: auto;
+    color: #8fd3f4;
+    font-weight: 600;
+  }
+
+  .hud-readouts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    padding-block-start: 0.55rem;
+  }
+
+  .hud-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .hud-lbl {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: rgba(169, 186, 212, 0.72);
+  }
+
+  .hud-val {
+    font-size: 0.82rem;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .hero-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-block-start: 0.95rem;
+    border-block-start: 1px solid rgba(182, 204, 235, 0.2);
+  }
+
+  .hero-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.25rem;
+  }
+
+  .hero-kpi {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .kpi-num {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .kpi-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-on-dark-muted);
+    margin-block-start: 0.2rem;
   }
 
   .hero-controls {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block-start: 0.75rem;
-    border-block-start: 1px solid rgba(226, 232, 245, 0.2);
+    gap: 0.65rem;
+    margin-inline-start: auto;
   }
 
   .hero-dots {
@@ -270,22 +536,44 @@ const ui =
   }
 
   .hero-dot {
-    padding: 0.28rem 0.68rem;
+    position: relative;
+    overflow: clip;
+    padding: 0.34rem 0.78rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(226, 232, 245, 0.28);
-    background: rgba(7, 11, 17, 0.55);
+    border: 1px solid rgba(182, 204, 235, 0.28);
+    background: rgba(8, 13, 21, 0.65);
     color: var(--ink-on-dark-muted);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     cursor: pointer;
-    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .hero-dot.is-active {
     background-color: #ffffff;
-    color: var(--bg-obsidian);
+    color: var(--bg-void);
     border-color: #ffffff;
-    font-weight: 600;
+    font-weight: 700;
+  }
+
+  .dot-bar {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    background-color: var(--accent-oxide);
+    transform-origin: 0% 50%;
+    scale: 0 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes dot-progress {
+      from { scale: 0 1; }
+      to { scale: 1 1; }
+    }
+    .hero-theater:not(.is-paused) .hero-dot.is-active .dot-bar {
+      animation: dot-progress 6.2s linear forwards;
+    }
   }
 
   .hero-transport {
@@ -295,33 +583,57 @@ const ui =
   }
 
   .transport-btn {
-    padding: 0.28rem 0.72rem;
+    padding: 0.34rem 0.78rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(226, 232, 245, 0.32);
-    background: rgba(7, 11, 17, 0.62);
+    border: 1px solid rgba(182, 204, 235, 0.32);
+    background: rgba(8, 13, 21, 0.7);
     color: var(--ink-on-dark);
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   .transport-btn:hover {
     background-color: var(--ink-on-dark);
-    color: var(--bg-obsidian);
+    color: var(--bg-void);
+  }
+
+  @media (max-width: 820px) {
+    .hero-theater {
+      min-block-size: clamp(43rem, 94svh, 52rem);
+    }
+    .telemetry-hud {
+      display: none;
+    }
+    .hero-kpis {
+      display: none;
+    }
+    .hero-grid {
+      align-items: flex-start;
+      padding-block: 6.75rem 8.75rem;
+    }
+    .hero-headline {
+      font-size: clamp(1.5rem, 5.8vw, 2.15rem);
+    }
   }
 </style>
 
 <script>
-  const hero = document.querySelector<HTMLElement>('.hero-showcase');
+  const hero = document.querySelector<HTMLElement>('.hero-theater');
   if (hero) {
     const slides = Array.from(hero.querySelectorAll<HTMLElement>('.hero-slide'));
     const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>('.hero-dot'));
     const prevBtn = hero.querySelector<HTMLButtonElement>('[data-hero-prev]');
     const nextBtn = hero.querySelector<HTMLButtonElement>('[data-hero-next]');
     const toggleBtn = hero.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+
+    const hudGantry = hero.querySelector<HTMLElement>('[data-hud-gantry]');
+    const hudTemp = hero.querySelector<HTMLElement>('[data-hud-temp]');
+    const hudCurrent = hero.querySelector<HTMLElement>('[data-hud-current]');
+    const hudMode = hero.querySelector<HTMLElement>('[data-hud-mode]');
 
     const pauseLabel = hero.dataset.pauseLabel || 'Pause';
     const playLabel = hero.dataset.playLabel || 'Play';
@@ -330,31 +642,63 @@ const ui =
     let current = 0;
     let paused = prefersReduced;
     let timer: number | undefined;
+    let cleanupTimer: number | undefined;
+
+    const updateHud = (slide: HTMLElement) => {
+      if (hudGantry) hudGantry.textContent = slide.dataset.gantry || '';
+      if (hudTemp) hudTemp.textContent = slide.dataset.temp || '';
+      if (hudCurrent) hudCurrent.textContent = slide.dataset.current || '';
+      if (hudMode) hudMode.textContent = slide.dataset.mode || '';
+    };
 
     const showSlide = (nextIdx: number) => {
-      current = (nextIdx + slides.length) % slides.length;
-      slides.forEach((slide, idx) => {
-        const active = idx === current;
-        slide.classList.toggle('is-active', active);
-        slide.setAttribute('aria-hidden', String(!active));
-      });
+      const target = (nextIdx + slides.length) % slides.length;
+      if (target === current) return;
+
+      const prevSlide = slides[current];
+      const nextSlide = slides[target];
+      current = target;
+
+      window.clearTimeout(cleanupTimer);
+      slides.forEach((s) => s.classList.remove('is-leaving', 'is-entering'));
+
+      prevSlide.classList.remove('is-active');
+      prevSlide.classList.add('is-leaving');
+      prevSlide.setAttribute('aria-hidden', 'true');
+
+      nextSlide.classList.add('is-active', 'is-entering');
+      nextSlide.setAttribute('aria-hidden', 'false');
+
+      updateHud(nextSlide);
+
+      cleanupTimer = window.setTimeout(() => {
+        prevSlide.classList.remove('is-leaving');
+        nextSlide.classList.remove('is-entering');
+      }, 900);
+
       dots.forEach((dot, idx) => {
         const active = idx === current;
-        dot.classList.toggle('is-active', active);
-        if (active) dot.setAttribute('aria-current', 'true');
-        else dot.removeAttribute('aria-current');
+        dot.classList.remove('is-active');
+        if (active) {
+          // Force reflow so dot progress animation restarts cleanly
+          void dot.offsetWidth;
+          dot.classList.add('is-active');
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
       });
     };
 
     const syncToggleLabel = () => {
-      // Per Modern Web Guidance `motion`: change button label between Pause and Play, do NOT set aria-pressed
+      hero.classList.toggle('is-paused', paused);
       if (toggleBtn) toggleBtn.textContent = paused ? playLabel : pauseLabel;
     };
 
     const startTimer = () => {
       window.clearInterval(timer);
       if (!paused) {
-        timer = window.setInterval(() => showSlide(current + 1), 5800);
+        timer = window.setInterval(() => showSlide(current + 1), 6200);
       }
     };
 

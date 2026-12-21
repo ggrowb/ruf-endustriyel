@@ -1,0 +1,682 @@
+---
+import type { Locale } from '../data/site';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'tr' } = Astro.props;
+
+const stations =
+  locale === 'en'
+    ? [
+        {
+          id: '01',
+          code: 'ST-01 // LOAD',
+          name: 'Auto-Weighing Load',
+          xPercent: 10,
+          temp: '22 °C',
+          tempPct: 24,
+          amp: '0.4 kA',
+          ampPct: 14,
+          eff: '±0.15 kg',
+          effPct: 99,
+          cycle: '35 sec',
+          desc: 'OIML R60 C3 load-cell batch weighing, barcode recipe pairing, and automated drum charging.',
+        },
+        {
+          id: '02',
+          code: 'ST-02 // PRE',
+          name: 'Ultrasonic Degreasing',
+          xPercent: 30,
+          temp: '58 °C',
+          tempPct: 68,
+          amp: '1.8 kA',
+          ampPct: 36,
+          eff: 'pH 11.4',
+          effPct: 88,
+          cycle: '180 sec',
+          desc: 'Alkaline ultrasonic cavitation & electrolytic degreasing removing oils and oxides uniformly.',
+        },
+        {
+          id: '03',
+          code: 'ST-03 // PLATE',
+          name: 'Electroplating Bath',
+          xPercent: 50,
+          temp: '64 °C',
+          tempPct: 76,
+          amp: '8.5 kA',
+          ampPct: 86,
+          eff: 'Ripple <1%',
+          effPct: 97,
+          cycle: '420 sec',
+          desc: 'IGBT high-frequency rectified PP-H / PVDF electrolytic bath with continuous 5-micron filtration.',
+        },
+        {
+          id: '04',
+          code: 'ST-04 // SCRUB',
+          name: 'Wet Gas Scrubber',
+          xPercent: 70,
+          temp: '29 °C',
+          tempPct: 34,
+          amp: '1.1 kA',
+          ampPct: 25,
+          eff: '98.8% Eff.',
+          effPct: 98,
+          cycle: 'Continuous',
+          desc: 'Counter-flow packed-bed fume neutralization tower meeting strict TA-Luft emission limits.',
+        },
+        {
+          id: '05',
+          code: 'ST-05 // SCADA',
+          name: 'Hot-Air Dry & SCADA',
+          xPercent: 90,
+          temp: '115 °C',
+          tempPct: 94,
+          amp: '2.2 kA',
+          ampPct: 42,
+          eff: '100% Log',
+          effPct: 100,
+          cycle: '95 sec',
+          desc: 'Recirculating air-curtain drying chamber with full batch ampere-hour & OPC-UA MES archiving.',
+        },
+      ]
+    : [
+        {
+          id: '01',
+          code: 'ST-01 // YÜKLEME',
+          name: 'Otomatik Tartımlı Şarj',
+          xPercent: 10,
+          temp: '22 °C',
+          tempPct: 24,
+          amp: '0.4 kA',
+          ampPct: 14,
+          eff: '±0.15 kg',
+          effPct: 99,
+          cycle: '35 sn',
+          desc: 'Load-cell hassasiyetli vibrasyonlu besleme, barkodlu reçete eşleştirme ve otomatik tambur yükleme.',
+        },
+        {
+          id: '02',
+          code: 'ST-02 // ÖN İŞLEM',
+          name: 'Ultrasonik Yağ Alma',
+          xPercent: 30,
+          temp: '58 °C',
+          tempPct: 68,
+          amp: '1.8 kA',
+          ampPct: 36,
+          eff: 'pH 11.4',
+          effPct: 88,
+          cycle: '180 sn',
+          desc: 'Alkali ultrasonik kavitasyon ve elektrolitik yüzey hazırlama ile mikron düzeyinde homojen temizlik.',
+        },
+        {
+          id: '03',
+          code: 'ST-03 // KAPLAMA',
+          name: 'Elektroliz Banyosu',
+          xPercent: 50,
+          temp: '64 °C',
+          tempPct: 76,
+          amp: '8.5 kA',
+          ampPct: 86,
+          eff: 'Ripple <%1',
+          effPct: 97,
+          cycle: '420 sn',
+          desc: 'IGBT yüksek frekanslı redresör beslemeli, sürekli filtrasyonlu PP-H / PVDF kaplama tankı.',
+        },
+        {
+          id: '04',
+          code: 'ST-04 // SCRUBBER',
+          name: 'Gaz Yıkama & Emisyon',
+          xPercent: 70,
+          temp: '29 °C',
+          tempPct: 34,
+          amp: '1.1 kA',
+          ampPct: 25,
+          eff: '%98.8 Verim',
+          effPct: 98,
+          cycle: 'Sürekli',
+          desc: 'TA-Luft kriterlerine uyumlu pH dozaj kontrollü dikey wet-scrubber asidik buhar nötralizasyonu.',
+        },
+        {
+          id: '05',
+          code: 'ST-05 // SCADA',
+          name: 'Kurutma & SCADA Kayıt',
+          xPercent: 90,
+          temp: '115 °C',
+          tempPct: 94,
+          amp: '2.2 kA',
+          ampPct: 42,
+          eff: '%100 İzleme',
+          effPct: 100,
+          cycle: '95 sn',
+          desc: 'Isı geri kazanımlı homojen tünel kurutma ve parti bazlı tüm amper-saat verilerinin OPC-UA kaydı.',
+        },
+      ];
+
+const copy =
+  locale === 'en'
+    ? {
+        eyebrow: 'INTERACTIVE PROCESS ARCHITECTURE // SYNCHRO-TIMEWAY',
+        title: 'Automated Coating Line Digital Twin',
+        sub: 'Select any station along the overhead servo gantry rail to inspect real-time bath parameters.',
+        pause: 'Pause Simulation',
+        play: 'Resume Simulation',
+        mTemp: 'Thermal Load',
+        mAmp: 'Rectifier Current',
+        mEff: 'Process Precision',
+        mCycle: 'Dwell Cycle',
+      }
+    : {
+        eyebrow: 'İNTERAKTİF PROSES MİMARİSİ // DİJİTAL İKİZ SİMÜLASYONU',
+        title: 'Tam Otomatik Yüzey İşlem Hattı Telemetrisi',
+        sub: 'Servo portal vincin istasyonlar arası hareketini ve anlık banyo/SCADA parametrelerini incelemek için bir ünite seçin.',
+        pause: 'Simülasyonu Duraklat',
+        play: 'Simülasyonu Başlat',
+        mTemp: 'Termal Değer',
+        mAmp: 'Redresör Akımı',
+        mEff: 'Proses Hassasiyeti',
+        mCycle: 'Çevrim Süresi',
+      };
+---
+
+<section
+  class="telemetry-band"
+  aria-label={copy.title}
+  data-pause-txt={copy.pause}
+  data-play-txt={copy.play}
+>
+  <div class="container telemetry-wrap reveal-block">
+    <div class="telemetry-head">
+      <div>
+        <span class="eyebrow eyebrow--on-dark">{copy.eyebrow}</span>
+        <h2 class="telemetry-title">{copy.title}</h2>
+        <p class="telemetry-sub">{copy.sub}</p>
+      </div>
+      <button type="button" class="sim-toggle magnetic-pill" data-sim-toggle>
+        {copy.pause}
+      </button>
+    </div>
+
+    <!-- Interactive Orthographic CAD Line Schematic with Moving Servo Portal Gantry -->
+    <div class="schematic-console">
+      <div class="gantry-rail-stage" aria-hidden="true">
+        <svg class="schematic-svg" viewBox="0 0 1000 230" fill="none">
+          <!-- Blueprint grid background -->
+          <defs>
+            <pattern id="cadGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+              <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(143, 211, 244, 0.08)" stroke-width="1" />
+            </pattern>
+            <linearGradient id="pipeFlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#c8523f" />
+              <stop offset="50%" stop-color="#5db7de" />
+              <stop offset="100%" stop-color="#c8523f" />
+            </linearGradient>
+          </defs>
+          <rect width="1000" height="230" fill="url(#cadGrid)" />
+
+          <!-- Overhead Steel Portal I-Beam Rail -->
+          <line x1="40" y1="34" x2="960" y2="34" stroke="rgba(182, 204, 235, 0.35)" stroke-width="4" />
+          <line x1="40" y1="40" x2="960" y2="40" stroke="#5db7de" stroke-width="1.2" stroke-dasharray="6 6" />
+
+          <!-- Animated Fluid/Telemetry Bus Line Connecting All 5 Tanks -->
+          <path
+            class="flow-bus"
+            d="M 100 198 L 900 198"
+            stroke="url(#pipeFlow)"
+            stroke-width="2.5"
+            stroke-dasharray="10 8"
+          />
+
+          <!-- 5 Process Tanks (DVS 2205 Orthographic Cross-Sections) -->
+          {[100, 300, 500, 700, 900].map((cx, i) => (
+            <g class="svg-station" data-svg-station={i}>
+              <rect
+                x={cx - 58}
+                y="118"
+                width="116"
+                height="66"
+                rx="4"
+                fill="rgba(18, 40, 66, 0.72)"
+                stroke="rgba(143, 211, 244, 0.38)"
+                stroke-width="1.5"
+              />
+              <!-- Liquid Level Wave Line -->
+              <line
+                x1={cx - 52}
+                y1="138"
+                x2={cx + 52}
+                y2="138"
+                stroke="rgba(93, 183, 222, 0.65)"
+                stroke-width="2"
+              />
+              <rect
+                x={cx - 52}
+                y="139"
+                width="104"
+                height="40"
+                fill="rgba(93, 183, 222, 0.14)"
+              />
+              <circle cx={cx} cy="198" r="5" fill="#080d15" stroke="#5db7de" stroke-width="2" />
+              <text
+                x={cx}
+                y="164"
+                text-anchor="middle"
+                fill="#e6eefc"
+                font-family="IBM Plex Mono, monospace"
+                font-size="11"
+              >
+                0{i + 1}
+              </text>
+            </g>
+          ))}
+
+          <!-- Animated Servo Gantry Transporter Crane (glides via CSS transform) -->
+          <g class="gantry-carriage" id="gantry-carriage" style="transform: translateX(100px);">
+            <!-- Carriage Head on Rail -->
+            <rect x="-26" y="22" width="52" height="20" rx="3" fill="#c8523f" />
+            <circle cx="-14" cy="32" r="3" fill="#ffffff" />
+            <circle cx="14" cy="32" r="3" fill="#ffffff" />
+            <!-- Dual Telescopic Hoist Arms & Rotary Barrel -->
+            <line x1="-14" y1="42" x2="-14" y2="96" stroke="#e6eefc" stroke-width="2" />
+            <line x1="14" y1="42" x2="14" y2="96" stroke="#e6eefc" stroke-width="2" />
+            <polygon
+              points="-22,92 22,92 28,108 22,124 -22,124 -28,108"
+              fill="rgba(200, 82, 63, 0.25)"
+              stroke="#ff9685"
+              stroke-width="1.8"
+            />
+            <circle cx="0" cy="108" r="4" fill="#ffffff" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 5 Interactive Station Selector Buttons -->
+      <div class="station-tabs" role="tablist" aria-label={copy.title}>
+        {stations.map((st, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['station-tab', { 'is-active': idx === 0 }]}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-station-idx={idx}
+            data-x={idx * 200 + 100}
+            data-code={st.code}
+            data-name={st.name}
+            data-desc={st.desc}
+            data-temp={st.temp}
+            data-temp-pct={st.tempPct}
+            data-amp={st.amp}
+            data-amp-pct={st.ampPct}
+            data-eff={st.eff}
+            data-eff-pct={st.effPct}
+            data-cycle={st.cycle}
+          >
+            <span class="st-num">{st.id}</span>
+            <span class="st-title">{st.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Live Telemetry Readout Panel -->
+      <div class="station-detail" role="tabpanel">
+        <div class="st-summary">
+          <span class="st-code" data-out-code>{stations[0].code}</span>
+          <h3 class="st-heading" data-out-name>{stations[0].name}</h3>
+          <p class="st-desc" data-out-desc>{stations[0].desc}</p>
+        </div>
+
+        <div class="st-meters">
+          <div class="meter-card">
+            <div class="meter-top">
+              <span>{copy.mTemp}</span>
+              <strong data-out-temp>{stations[0].temp}</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" data-bar-temp style={`inline-size: ${stations[0].tempPct}%`}></div></div>
+          </div>
+
+          <div class="meter-card">
+            <div class="meter-top">
+              <span>{copy.mAmp}</span>
+              <strong data-out-amp>{stations[0].amp}</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill meter-fill--cyan" data-bar-amp style={`inline-size: ${stations[0].ampPct}%`}></div></div>
+          </div>
+
+          <div class="meter-card">
+            <div class="meter-top">
+              <span>{copy.mEff}</span>
+              <strong data-out-eff>{stations[0].eff}</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" data-bar-eff style={`inline-size: ${stations[0].effPct}%`}></div></div>
+          </div>
+
+          <div class="meter-card">
+            <div class="meter-top">
+              <span>{copy.mCycle}</span>
+              <strong data-out-cycle>{stations[0].cycle}</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill meter-fill--cyan" style="inline-size: 78%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .telemetry-band {
+    background:
+      radial-gradient(circle at 18% 0%, rgba(63, 111, 153, 0.24), transparent 52%),
+      linear-gradient(180deg, var(--bg-void) 0%, var(--bg-obsidian) 100%);
+    color: var(--ink-on-dark);
+    padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+    border-block-end: 1px solid rgba(182, 204, 235, 0.16);
+  }
+
+  .telemetry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-block-end: 1.85rem;
+  }
+
+  .telemetry-title {
+    color: #ffffff;
+    font-size: clamp(1.55rem, 1.1rem + 1.8vw, 2.4rem);
+    margin-block: 0.45rem 0.4rem;
+  }
+
+  .telemetry-sub {
+    color: var(--ink-on-dark-muted);
+    font-size: 0.96rem;
+    max-inline-size: 42rem;
+  }
+
+  .sim-toggle {
+    padding: 0.5rem 1.05rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(182, 204, 235, 0.28);
+    background: rgba(230, 238, 252, 0.06);
+    color: var(--ink-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+
+  .sim-toggle:hover {
+    background: var(--ink-on-dark);
+    color: var(--bg-void);
+  }
+
+  .schematic-console {
+    border-radius: var(--radius-panel);
+    background: rgba(12, 24, 40, 0.62);
+    border: 1px solid rgba(182, 204, 235, 0.2);
+    box-shadow:
+      0 26px 60px -18px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    overflow: clip;
+  }
+
+  .gantry-rail-stage {
+    border-block-end: 1px solid rgba(182, 204, 235, 0.14);
+    background: rgba(5, 8, 13, 0.55);
+    padding: 0.5rem;
+  }
+
+  .schematic-svg {
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 14.5rem;
+  }
+
+  .gantry-carriage {
+    transition: transform 0.85s var(--ease-precision);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes flow-dash {
+      to {
+        stroke-dashoffset: -36;
+      }
+    }
+    .flow-bus {
+      animation: flow-dash 1.6s linear infinite;
+    }
+  }
+
+  .svg-station rect:first-child {
+    transition: stroke 0.3s ease, fill 0.3s ease;
+  }
+
+  .svg-station.is-selected rect:first-child {
+    stroke: #ff8c7a;
+    stroke-width: 2.4;
+    fill: rgba(200, 82, 63, 0.22);
+  }
+
+  .station-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-block-end: 1px solid rgba(182, 204, 235, 0.14);
+  }
+
+  @media (max-width: 820px) {
+    .station-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .station-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+    background: transparent;
+    border: 0;
+    border-inline-end: 1px solid rgba(182, 204, 235, 0.12);
+    border-block-end: 2px solid transparent;
+    color: var(--ink-on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .station-tab:hover {
+    background: rgba(230, 238, 252, 0.06);
+    color: #ffffff;
+  }
+
+  .station-tab.is-active {
+    background: rgba(200, 82, 63, 0.14);
+    color: #ffffff;
+    border-block-end-color: var(--accent-oxide);
+  }
+
+  .st-num {
+    padding: 0.14rem 0.42rem;
+    border-radius: 0.25rem;
+    background: rgba(230, 238, 252, 0.1);
+    color: #ff9c8d;
+    font-weight: 600;
+    font-size: 0.68rem;
+  }
+
+  .station-tab.is-active .st-num {
+    background: var(--accent-oxide);
+    color: #ffffff;
+  }
+
+  .station-detail {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr;
+    gap: 1.75rem 2.5rem;
+    padding: 1.5rem 1.75rem;
+    align-items: center;
+  }
+
+  @media (max-width: 860px) {
+    .station-detail {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .st-code {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    letter-spacing: 0.09em;
+    color: #8fd3f4;
+  }
+
+  .st-heading {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-block: 0.35rem 0.5rem;
+  }
+
+  .st-desc {
+    color: var(--ink-on-dark-muted);
+    font-size: 0.92rem;
+  }
+
+  .st-meters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 520px) {
+    .st-meters {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .meter-card {
+    padding: 0.8rem 0.95rem;
+    border-radius: 0.6rem;
+    background: rgba(5, 8, 13, 0.52);
+    border: 1px solid rgba(182, 204, 235, 0.14);
+  }
+
+  .meter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-on-dark-muted);
+    margin-block-end: 0.48rem;
+  }
+
+  .meter-top strong {
+    font-size: 0.88rem;
+    color: #ffffff;
+  }
+
+  .meter-track {
+    block-size: 5px;
+    border-radius: 99px;
+    background: rgba(182, 204, 235, 0.14);
+    overflow: clip;
+  }
+
+  .meter-fill {
+    block-size: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent-oxide), #ff8e7a);
+    transition: inline-size 0.55s var(--ease-precision);
+  }
+
+  .meter-fill--cyan {
+    background: linear-gradient(90deg, #3f6f99, #6ad0f7);
+  }
+</style>
+
+<script>
+  const band = document.querySelector<HTMLElement>('.telemetry-band');
+  if (band) {
+    const tabs = Array.from(band.querySelectorAll<HTMLButtonElement>('.station-tab'));
+    const svgStations = Array.from(band.querySelectorAll<SVGGElement>('.svg-station'));
+    const carriage = band.querySelector<SVGGElement>('#gantry-carriage');
+    const toggleBtn = band.querySelector<HTMLButtonElement>('[data-sim-toggle]');
+
+    const outCode = band.querySelector<HTMLElement>('[data-out-code]');
+    const outName = band.querySelector<HTMLElement>('[data-out-name]');
+    const outDesc = band.querySelector<HTMLElement>('[data-out-desc]');
+    const outTemp = band.querySelector<HTMLElement>('[data-out-temp]');
+    const outAmp = band.querySelector<HTMLElement>('[data-out-amp]');
+    const outEff = band.querySelector<HTMLElement>('[data-out-eff]');
+    const outCycle = band.querySelector<HTMLElement>('[data-out-cycle]');
+
+    const barTemp = band.querySelector<HTMLElement>('[data-bar-temp]');
+    const barAmp = band.querySelector<HTMLElement>('[data-bar-amp]');
+    const barEff = band.querySelector<HTMLElement>('[data-bar-eff]');
+
+    const pauseTxt = band.dataset.pauseTxt || 'Pause';
+    const playTxt = band.dataset.playTxt || 'Play';
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeIdx = 0;
+    let timer: number | undefined;
+
+    const selectStation = (idx: number) => {
+      activeIdx = (idx + tabs.length) % tabs.length;
+      const tab = tabs[activeIdx];
+
+      tabs.forEach((t, i) => {
+        const active = i === activeIdx;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      svgStations.forEach((s, i) => {
+        s.classList.toggle('is-selected', i === activeIdx);
+      });
+
+      if (carriage) {
+        carriage.style.transform = `translateX(${tab.dataset.x || '100'}px)`;
+      }
+
+      if (outCode) outCode.textContent = tab.dataset.code || '';
+      if (outName) outName.textContent = tab.dataset.name || '';
+      if (outDesc) outDesc.textContent = tab.dataset.desc || '';
+      if (outTemp) outTemp.textContent = tab.dataset.temp || '';
+      if (outAmp) outAmp.textContent = tab.dataset.amp || '';
+      if (outEff) outEff.textContent = tab.dataset.eff || '';
+      if (outCycle) outCycle.textContent = tab.dataset.cycle || '';
+
+      if (barTemp) barTemp.style.inlineSize = `${tab.dataset.tempPct || 50}%`;
+      if (barAmp) barAmp.style.inlineSize = `${tab.dataset.ampPct || 50}%`;
+      if (barEff) barEff.style.inlineSize = `${tab.dataset.effPct || 90}%`;
+    };
+
+    const syncSim = () => {
+      window.clearInterval(timer);
+      if (toggleBtn) toggleBtn.textContent = paused ? playTxt : pauseTxt;
+      if (!paused) {
+        timer = window.setInterval(() => selectStation(activeIdx + 1), 3800);
+      }
+    };
+
+    selectStation(0);
+    syncSim();
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        selectStation(idx);
+        syncSim();
+      });
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      paused = !paused;
+      syncSim();
+    });
+  }
+</script>

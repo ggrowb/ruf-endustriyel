@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSlider from '../components/HeroSlider.astro';
+import ProcessTelemetry from '../components/ProcessTelemetry.astro';
 import SplitSection from '../components/SplitSection.astro';
+import SystemsSpotlight from '../components/SystemsSpotlight.astro';
 import ReferenceStrip from '../components/ReferenceStrip.astro';
 import { withBase } from '../utils/paths';
 ---
@@ -12,10 +14,13 @@ import { withBase } from '../utils/paths';
   currentPath={withBase('/')}
   preloadHeroImage="/images/hero-plant-1.jpg"
 >
-  <!-- Section 1: Full-Bleed Facility Hero Slider (Plaspas Section 1) -->
+  <!-- 1. Cinematic Clip-Path Shutter Hero + Kinetic Masked Typography + Live HUD -->
   <HeroSlider locale="tr" />
 
-  <!-- Section 2: "Tasarım" — 50/50 Split on Cool Industrial Stone (Plaspas Section 2) -->
+  <!-- 2. Interactive Synchro-Style Automated Line Digital Twin & Gantry Telemetry -->
+  <ProcessTelemetry locale="tr" />
+
+  <!-- 3. Chapter 01: "Tasarım" — Interactive Draggable CAD X-Ray Blueprint Lens -->
   <SplitSection
     id="tasarim"
     index="01"
@@ -26,6 +31,8 @@ import { withBase } from '../utils/paths';
     imagePosition="right"
     image="/images/section-design.jpg"
     imageAlt="Ruf Endüstriyel Sistemler 3D CAD mühendislik ve proses simülasyon istasyonu"
+    enableCadXray={true}
+    xrayLabel="CAD X-RAY // SÜRÜKLE"
     paragraphs={[
       'Ruf Endüstriyel Sistemler, her yüzey işlem ve metal kaplama tesisini müşterisinin parça geometrisine, saatlik üretim hedefine ve yerleşim planına özel olarak sıfırdan projelendirir. Üç boyutlu CAD modelleme ve sonlu elemanlar (FEM) analizleri sayesinde tank statiği, havalandırma debileri ve taşıyıcı portal yörüngeleri imalat öncesinde dijital ortamda doğrulanır.',
       'Dinamik zaman-yol (Timeway) simülasyonlarımız ile banyo bekleme süreleri, damlama aralıkları ve enerji tüketimi optimize edilerek yüksek tekrarlanabilirlik sağlayan, uluslararası EN ve DVS 2205 normlarına tam uyumlu mühendislik çözümleri üretilir.',
@@ -39,7 +46,7 @@ import { withBase } from '../utils/paths';
     ctaHref="/hakkimizda/"
   />
 
-  <!-- Section 3: "Üretim" — Full-Bleed Anodic Steel Cobalt 50/50 Split (Plaspas Section 3) -->
+  <!-- 4. Chapter 02: "Üretim" — Full-Bleed Anodic Cobalt Theater + 3D Perspective Frame -->
   <SplitSection
     id="uretim"
     index="02"
@@ -63,7 +70,7 @@ import { withBase } from '../utils/paths';
     ctaHref="/urunler/"
   />
 
-  <!-- Section 4: "Teslimat" — 50/50 Split on Cool Industrial Stone (Plaspas Section 4) -->
+  <!-- 5. Chapter 03: "Teslimat" — Turnkey Commissioning & 2-Year Full Warranty -->
   <SplitSection
     id="teslimat"
     index="03"
@@ -89,6 +96,9 @@ import { withBase } from '../utils/paths';
     ctaHref="/iletisim/"
   />
 
-  <!-- Section 5: Horizontal Reference Partner Strip (Plaspas Section 5) -->
+  <!-- 6. Interactive Hover-Morphing Equipment Matrix -->
+  <SystemsSpotlight locale="tr" />
+
+  <!-- 7. Global Industrial Partner Marquee -->
   <ReferenceStrip locale="tr" />
 </BaseLayout>

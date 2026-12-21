@@ -1,0 +1,336 @@
+---
+import { productsEn, productsTr, type Locale } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'tr' } = Astro.props;
+const allProducts = locale === 'en' ? productsEn : productsTr;
+const featured = [allProducts[0], allProducts[2], allProducts[5], allProducts[8], allProducts[10], allProducts[12]];
+
+const ui =
+  locale === 'en'
+    ? {
+        eyebrow: 'ENGINEERED EQUIPMENT MATRIX // 01–13',
+        title: 'Flagship Surface Finishing & Environmental Systems',
+        viewAll: 'Open Full 13-System Catalog',
+        catalogHref: withBase('/en/products/'),
+      }
+    : {
+        eyebrow: 'ÜRETİM MATRİSİ // 13 ANA SİSTEM GRUBU',
+        title: 'Öne Çıkan Tesis ve Proses Sistemleri',
+        viewAll: 'Tüm 13 Sistem Kataloğunu İncele',
+        catalogHref: withBase('/urunler/'),
+      };
+---
+
+<section class="spotlight-band">
+  <div class="container reveal-block">
+    <div class="spotlight-head">
+      <div>
+        <span class="eyebrow eyebrow--on-dark">{ui.eyebrow}</span>
+        <h2 class="spotlight-title">{ui.title}</h2>
+      </div>
+      <a class="btn btn--on-dark" href={ui.catalogHref}>
+        <span>{ui.viewAll}</span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="spotlight-layout" data-spotlight>
+      <div class="spotlight-rows">
+        {featured.map((item, idx) => (
+          <a
+            href={`${ui.catalogHref}#${item.slug}`}
+            class:list={['spotlight-row', { 'is-active': idx === 0 }]}
+            data-spot-row={idx}
+            data-img={withBase(item.image)}
+            data-code={item.code}
+            data-cat={item.category}
+            data-title={item.title}
+            data-summary={item.summary}
+            data-spec1-l={item.specs[0]?.label}
+            data-spec1-v={item.specs[0]?.value}
+            data-spec2-l={item.specs[1]?.label}
+            data-spec2-v={item.specs[1]?.value}
+          >
+            <span class="row-idx">0{idx + 1}</span>
+            <span class="row-main">
+              <span class="row-title">{item.title}</span>
+              <span class="row-cat">{item.category} · {item.code}</span>
+            </span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+
+      <aside class="spotlight-preview" aria-hidden="true">
+        <div class="preview-img-wrap">
+          <img
+            data-spot-img
+            src={withBase(featured[0].image)}
+            alt={featured[0].title}
+            width="720"
+            height="540"
+            loading="lazy"
+          />
+          <span class="preview-code" data-spot-code>{featured[0].code}</span>
+        </div>
+        <div class="preview-body">
+          <span class="preview-cat" data-spot-cat>{featured[0].category}</span>
+          <h3 data-spot-title>{featured[0].title}</h3>
+          <p data-spot-summary>{featured[0].summary}</p>
+          <div class="preview-specs">
+            <div>
+              <span class="ps-l" data-spot-s1l>{featured[0].specs[0]?.label}</span>
+              <strong class="ps-v" data-spot-s1v>{featured[0].specs[0]?.value}</strong>
+            </div>
+            <div>
+              <span class="ps-l" data-spot-s2l>{featured[0].specs[1]?.label}</span>
+              <strong class="ps-v" data-spot-s2v>{featured[0].specs[1]?.value}</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .spotlight-band {
+    background:
+      radial-gradient(circle at 88% 12%, rgba(200, 82, 63, 0.16), transparent 45%),
+      linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-void) 100%);
+    color: var(--ink-on-dark);
+    padding-block: clamp(4rem, 7vw, 6rem);
+    border-block-end: 1px solid rgba(182, 204, 235, 0.16);
+  }
+
+  .spotlight-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-block-end: 2.25rem;
+  }
+
+  .spotlight-title {
+    color: #ffffff;
+    font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.45rem);
+    margin-block-start: 0.45rem;
+    max-inline-size: 38rem;
+  }
+
+  .spotlight-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 2rem 2.75rem;
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .spotlight-layout {
+      grid-template-columns: 1fr;
+    }
+    .spotlight-preview {
+      display: none;
+    }
+  }
+
+  .spotlight-rows {
+    display: flex;
+    flex-direction: column;
+    border-block-start: 1px solid rgba(182, 204, 235, 0.16);
+  }
+
+  .spotlight-row {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1rem;
+    border-block-end: 1px solid rgba(182, 204, 235, 0.14);
+    transition:
+      background-color 0.24s ease,
+      padding-inline-start 0.28s var(--ease-precision);
+  }
+
+  .spotlight-row:hover,
+  .spotlight-row.is-active {
+    background: rgba(230, 238, 252, 0.06);
+    padding-inline-start: 1.45rem;
+  }
+
+  .row-idx {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #ff8c7a;
+    font-weight: 600;
+  }
+
+  .row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .row-title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  .row-cat {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .row-arrow {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--ink-on-dark-muted);
+    transition: transform 0.25s var(--ease-precision), color 0.25s ease;
+  }
+
+  .spotlight-row:hover .row-arrow,
+  .spotlight-row.is-active .row-arrow {
+    color: var(--accent-oxide);
+    transform: translate(3px, -3px);
+  }
+
+  .spotlight-preview {
+    position: sticky;
+    inset-block-start: 6.5rem;
+    border-radius: var(--radius-panel);
+    background: rgba(14, 28, 46, 0.72);
+    border: 1px solid rgba(182, 204, 235, 0.22);
+    overflow: clip;
+    box-shadow: 0 26px 56px -16px rgba(0, 0, 0, 0.65);
+  }
+
+  .preview-img-wrap {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: clip;
+    background: var(--bg-void);
+  }
+
+  .preview-img-wrap img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--ease-precision), opacity 0.25s ease;
+  }
+
+  .preview-code {
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline-start: 0.85rem;
+    padding: 0.24rem 0.68rem;
+    border-radius: var(--radius-pill);
+    background: rgba(5, 8, 13, 0.84);
+    border: 1px solid rgba(182, 204, 235, 0.28);
+    color: #8fd3f4;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .preview-body {
+    padding: 1.35rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .preview-cat {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #ff9685;
+  }
+
+  .preview-body h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+  }
+
+  .preview-body p {
+    color: var(--ink-on-dark-muted);
+    font-size: 0.89rem;
+  }
+
+  .preview-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-block-start: 0.55rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid rgba(182, 204, 235, 0.16);
+  }
+
+  .ps-l {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .ps-v {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #ffffff;
+    margin-block-start: 0.18rem;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-spotlight]');
+  if (root) {
+    const rows = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-spot-row]'));
+    const img = root.querySelector<HTMLImageElement>('[data-spot-img]');
+    const code = root.querySelector<HTMLElement>('[data-spot-code]');
+    const cat = root.querySelector<HTMLElement>('[data-spot-cat]');
+    const title = root.querySelector<HTMLElement>('[data-spot-title]');
+    const summary = root.querySelector<HTMLElement>('[data-spot-summary]');
+    const s1l = root.querySelector<HTMLElement>('[data-spot-s1l]');
+    const s1v = root.querySelector<HTMLElement>('[data-spot-s1v]');
+    const s2l = root.querySelector<HTMLElement>('[data-spot-s2l]');
+    const s2v = root.querySelector<HTMLElement>('[data-spot-s2v]');
+
+    const activate = (row: HTMLAnchorElement) => {
+      rows.forEach((r) => r.classList.toggle('is-active', r === row));
+      if (img && row.dataset.img && img.getAttribute('src') !== row.dataset.img) {
+        img.style.opacity = '0.45';
+        img.style.transform = 'scale(1.04)';
+        img.src = row.dataset.img;
+        requestAnimationFrame(() => {
+          img.style.opacity = '1';
+          img.style.transform = 'scale(1)';
+        });
+      }
+      if (code) code.textContent = row.dataset.code || '';
+      if (cat) cat.textContent = row.dataset.cat || '';
+      if (title) title.textContent = row.dataset.title || '';
+      if (summary) summary.textContent = row.dataset.summary || '';
+      if (s1l) s1l.textContent = row.dataset.spec1L || '';
+      if (s1v) s1v.textContent = row.dataset.spec1V || '';
+      if (s2l) s2l.textContent = row.dataset.spec2L || '';
+      if (s2v) s2v.textContent = row.dataset.spec2V || '';
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener('pointerenter', () => activate(row));
+      row.addEventListener('focus', () => activate(row));
+    });
+  }
+</script>
